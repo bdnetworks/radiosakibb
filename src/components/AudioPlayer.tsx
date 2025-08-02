@@ -1,11 +1,10 @@
 export default function AudioPlayer() {
   return (
-    <div className="mb-8 rounded-lg bg-gray-800 p-4 shadow-lg">
-      <h2 className="mb-2 text-center font-bold text-white font-headline">Listen Live</h2>
+    <div className="mb-8 rounded-lg border-2 border-primary/50 bg-black/50 p-4 shadow-lg shadow-primary/20 backdrop-blur-sm">
+      <h2 className="mb-2 text-center text-lg font-bold text-primary-foreground font-headline">Listen Live</h2>
       <audio
         controls
         className="w-full"
-        // Placeholder audio stream
         src="https://stream.radiosakib.net/8000/stream"
       >
         Your browser does not support the audio element.
