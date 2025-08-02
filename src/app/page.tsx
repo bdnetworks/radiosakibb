@@ -3,7 +3,7 @@ import PostCard from '@/components/PostCard';
 import Sidebar from '@/components/Sidebar';
 import { getPosts } from '@/lib/data';
 
-export default function Home() {
+export default async function Home() {
   const posts = getPosts();
 
   return (

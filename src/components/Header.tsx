@@ -6,16 +6,22 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { navLinks } from '@/lib/data';
+import Image from 'next/image';
 
 export default function Header() {
   return (
     <header className="border-b bg-card/90">
-      <div className="container mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+      <div className="container mx-auto flex h-24 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2" prefetch={false}>
-          <Music className="h-8 w-8 text-primary" />
-          <span className="text-xl font-bold font-headline text-foreground">
-            Radio Sakib Reborn
-          </span>
+          <Image 
+            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSg3Q0S_ao-A0Qp4A-0vQFr1LSB2VO0K8EXXMZYs0zEX_9w4y2Msnz3B6-vFfS2l5nF18sI-qPhT54k2E_ZAFmX4iS9SLIas5Xp2l8T-L1sY_8t7fDk8Yc1u_kU8F1j4u_9qM/s320/Radio%20Sakib%20Reborn%20Logo.png" 
+            alt="Radio Sakib Reborn" 
+            width={240}
+            height={75}
+            priority
+            className='object-contain'
+            data-ai-hint="logo"
+            />
         </Link>
         <div className="hidden items-center gap-4 md:flex">
           <nav className="flex items-center gap-2">
