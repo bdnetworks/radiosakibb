@@ -1,7 +1,7 @@
 'use client';
 import { getAudioSource } from '@/ai/flows/get-audio-source';
 import { useEffect, useState } from 'react';
-import { Radio } from 'lucide-react';
+import Image from 'next/image';
 
 export default function AudioPlayer() {
   const [audioSrc, setAudioSrc] = useState<string | undefined>(undefined);
@@ -15,7 +15,6 @@ export default function AudioPlayer() {
       } catch (err) {
         console.error('Error fetching audio source:', err);
         setError('Could not load audio stream.');
-        // Fallback to a default stream if the flow fails
         setAudioSrc('https://stream.radiosakib.net/8000/stream');
       }
     }
@@ -23,25 +22,26 @@ export default function AudioPlayer() {
   }, []);
 
   return (
-    <div className="mb-8 rounded-lg border-2 border-primary/50 bg-card/80 p-4 shadow-lg shadow-primary/20 backdrop-blur-sm">
-      <div className="flex items-center gap-4">
-        <Radio className="h-8 w-8 text-primary" />
-        <h2 className="text-xl font-bold text-primary-foreground font-headline">Listen Live</h2>
+    <div className="mb-8 overflow-hidden rounded-lg border-2 border-primary/50 bg-card/80 shadow-lg shadow-primary/20 backdrop-blur-sm">
+      <div className="relative h-24 w-full">
+        <Image
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7b3k_lY8w7U-s4d8c_Z-p5a3g7f6h9j1l0k_R-J_l7P-n4O-d8b8c7/s1600/listen-live.gif"
+          alt="Listen Live"
+          layout="fill"
+          objectFit="cover"
+          unoptimized
+          data-ai-hint="listen live banner"
+        />
       </div>
-      {error && <p className="mt-2 text-center text-destructive">{error}</p>}
-      <div className="mt-4">
+      {error && <p className="p-4 text-center text-destructive">{error}</p>}
+      <div className="p-4">
         {audioSrc ? (
-          <audio
-            controls
-            className="w-full"
-            src={audioSrc}
-            autoPlay
-          >
+          <audio controls className="w-full" src={audioSrc} autoPlay>
             Your browser does not support the audio element.
           </audio>
         ) : (
-          <div className="flex items-center justify-center h-10">
-              <p className='text-primary-foreground'>Loading player...</p>
+          <div className="flex h-10 items-center justify-center">
+            <p className="text-primary-foreground">Loading player...</p>
           </div>
         )}
       </div>
