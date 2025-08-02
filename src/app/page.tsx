@@ -7,7 +7,7 @@ export default function Home() {
   const posts = getPosts();
 
   return (
-    <div className="container mx-auto max-w-6xl p-4">
+    <div className="container mx-auto max-w-6xl p-4 bg-card/90 rounded-lg my-4">
       <AudioPlayer />
       <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
         <div className="md:col-span-2">

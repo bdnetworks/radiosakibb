@@ -10,8 +10,8 @@
     --card-foreground: 224 71.4% 4.1%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4.1%;
-    --primary: 207 68% 80%;
-    --primary-foreground: 224 71.4% 4.1%;
+    --primary: 0 84.2% 60.2%;
+    --primary-foreground: 0 0% 98%;
     --secondary: 215 27.9% 90%;
     --secondary-foreground: 224 71.4% 4.1%;
     --muted: 215 27.9% 90%;
@@ -22,30 +22,30 @@
     --destructive-foreground: 0 0% 98%;
     --border: 215 20.2% 65.1%;
     --input: 215 20.2% 65.1%;
-    --ring: 207 68% 80%;
+    --ring: 0 84.2% 60.2%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 224 71.4% 4.1%;
+    --background: 0 0% 7%;
     --foreground: 0 0% 98%;
-    --card: 222 84% 9%;
+    --card: 0 0% 7%;
     --card-foreground: 0 0% 98%;
     --popover: 224 71.4% 4.1%;
     --popover-foreground: 0 0% 98%;
-    --primary: 207 68% 80%;
-    --primary-foreground: 224 71.4% 4.1%;
+    --primary: 0 72.2% 50.6%;
+    --primary-foreground: 0 0% 98%;
     --secondary: 215 27.9% 15%;
     --secondary-foreground: 0 0% 98%;
     --muted: 215 27.9% 15%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 280 38% 82%;
-    --accent-foreground: 224 71.4% 4.1%;
+    --accent: 0 72.2% 50.6%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 215 27.9% 15%;
     --input: 215 27.9% 15%;
-    --ring: 207 68% 80%;
+    --ring: 0 72.2% 50.6%;
   }
 }
 
@@ -55,5 +55,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_iIzP4wR22c4312qG_c1_2o-a6P4fB5226Ea_B5dYv6L0Pl8N-1tJd_YvP9bQoH4fC-LC61Abc_Lg9Qz-2gXw9H3hW3u_Y_s/s1600/bg-body.png);
+    background-repeat: repeat;
+    background-attachment: fixed;
   }
 }

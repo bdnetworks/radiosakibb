@@ -9,7 +9,7 @@ import { navLinks } from '@/lib/data';
 
 export default function Header() {
   return (
-    <header className="border-b bg-card">
+    <header className="border-b bg-card/90">
       <div className="container mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2" prefetch={false}>
           <Music className="h-8 w-8 text-primary" />

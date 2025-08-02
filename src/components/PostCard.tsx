@@ -17,7 +17,7 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-hidden bg-background/50">
       <CardHeader className='p-0'>
         <Link href={`/posts/${post.slug}`} prefetch={false}>
           <Image
