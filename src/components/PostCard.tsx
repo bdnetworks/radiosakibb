@@ -17,39 +17,39 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   return (
-    <Card className="overflow-hidden bg-background/50">
-      <CardHeader className='p-0'>
-        <Link href={`/posts/${post.slug}`} prefetch={false}>
+    <Card className="overflow-hidden bg-card/80 border-primary/20 hover:border-primary/50 transition-all duration-300 group">
+      <CardHeader className='p-0 relative'>
+        <Link href={`/posts/${post.slug}`} prefetch={false} className="block overflow-hidden">
           <Image
             src={post.image}
             alt={post.title}
             width={800}
             height={400}
-            className="aspect-video w-full object-cover"
+            className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-110"
             data-ai-hint={post.imageHint}
           />
         </Link>
       </CardHeader>
-      <CardContent className="p-6">
-        <CardTitle className="font-headline text-2xl">
+      <CardContent className="p-4">
+        <CardTitle className="font-headline text-xl leading-tight">
           <Link href={`/posts/${post.slug}`} className="hover:text-primary transition-colors" prefetch={false}>
             {post.title}
           </Link>
         </CardTitle>
-        <div className="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
+         <div className="mt-2 flex items-center gap-4 text-xs text-muted-foreground">
             <div className='flex items-center gap-1.5'>
-                <UserCircle className='h-4 w-4'/>
+                <UserCircle className='h-3 w-3'/>
                 <span>{post.author}</span>
             </div>
             <div className='flex items-center gap-1.5'>
-                <Calendar className='h-4 w-4'/>
+                <Calendar className='h-3 w-3'/>
                 <span>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
             </div>
         </div>
-        <p className="mt-4 text-foreground/80">{post.excerpt}</p>
+        <p className="mt-3 text-sm text-foreground/70">{post.excerpt}</p>
       </CardContent>
-      <CardFooter>
-        <Button asChild variant="link" className="p-0">
+      <CardFooter className="p-4 pt-0">
+        <Button asChild variant="link" className="p-0 text-sm">
           <Link href={`/posts/${post.slug}`} prefetch={false}>
             Read More &rarr;
           </Link>

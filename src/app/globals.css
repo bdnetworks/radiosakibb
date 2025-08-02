@@ -4,48 +4,48 @@
 
 @layer base {
   :root {
-    --background: 208 100% 97%;
-    --foreground: 224 71.4% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 0 84.2% 60.2%;
+    --background: 220 13% 10%;
+    --foreground: 0 0% 98%;
+    --card: 220 13% 18%;
+    --card-foreground: 0 0% 98%;
+    --popover: 220 13% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 9 91% 54%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 215 27.9% 90%;
-    --secondary-foreground: 224 71.4% 4.1%;
-    --muted: 215 27.9% 90%;
-    --muted-foreground: 220 8.9% 46.1%;
-    --accent: 280 38% 82%;
-    --accent-foreground: 224 71.4% 4.1%;
+    --secondary: 215 27.9% 25%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 215 27.9% 25%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 9 91% 54%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 215 20.2% 65.1%;
-    --input: 215 20.2% 65.1%;
-    --ring: 0 84.2% 60.2%;
+    --border: 215 27.9% 25%;
+    --input: 215 27.9% 25%;
+    --ring: 9 91% 54%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 0 0% 7%;
+    --background: 220 13% 10%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 7%;
+    --card: 220 13% 18%;
     --card-foreground: 0 0% 98%;
-    --popover: 224 71.4% 4.1%;
+    --popover: 220 13% 10%;
     --popover-foreground: 0 0% 98%;
-    --primary: 0 72.2% 50.6%;
+    --primary: 9 91% 54%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 215 27.9% 15%;
+    --secondary: 215 27.9% 25%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 215 27.9% 15%;
+    --muted: 215 27.9% 25%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 0 72.2% 50.6%;
+    --accent: 9 91% 54%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 215 27.9% 15%;
-    --input: 215 27.9% 15%;
-    --ring: 0 72.2% 50.6%;
+    --border: 215 27.9% 25%;
+    --input: 215 27.9% 25%;
+    --ring: 9 91% 54%;
   }
 }
 
@@ -55,8 +55,13 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_iIzP4wR22c4312qG_c1_2o-a6P4fB5226Ea_B5dYv6L0Pl8N-1tJd_YvP9bQoH4fC-LC61Abc_Lg9Qz-2gXw9H3hW3u_Y_s/s1600/bg-body.png);
+    background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjD-e5OqYKrkHjBw1v4n2Pz3p5XjXYl8pD0pZ-eCg5k6B7z7wz8t6g3j7l9k8c7f6g5h4d3c2b1a0/s1600/bg-body.png);
     background-repeat: repeat;
     background-attachment: fixed;
+  }
+  .header-footer-bg {
+    background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhoTq4jV44bA_uRmbJ9P9GgN5jM-iM-J3C9L7k6K-R-J_l7P-n4O-d8b8c7/s1600/bg-header.jpg');
+    background-repeat: repeat-x;
+    background-position: center top;
   }
 }
