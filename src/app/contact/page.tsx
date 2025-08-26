@@ -38,22 +38,19 @@ export default function ContactPage() {
                         <Label htmlFor="message">Message</Label>
                         <Textarea id="message" placeholder="Your message here..." rows={5} />
                     </div>
-                    <Button type="submit" className="w-full">
-                        <Mail className="mr-2 h-4 w-4" />
-                        Send Email
-                    </Button>
+                    <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                        <Button type="submit" className="w-full">
+                            <Mail className="mr-2 h-4 w-4" />
+                            Send Email
+                        </Button>
+                        <Button variant="outline" className="w-full" asChild>
+                            <Link href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer">
+                                <MessageCircle className="mr-2 h-4 w-4" />
+                                Chat on WhatsApp
+                            </Link>
+                        </Button>
+                    </div>
                 </form>
-                 <div className="my-6 flex items-center">
-                    <div className="flex-grow border-t border-muted"></div>
-                    <span className="mx-4 flex-shrink text-muted-foreground">OR</span>
-                    <div className="flex-grow border-t border-muted"></div>
-                </div>
-                 <Button variant="outline" className="w-full" asChild>
-                    <Link href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer">
-                        <MessageCircle className="mr-2 h-4 w-4" />
-                        Chat on WhatsApp
-                    </Link>
-                 </Button>
             </div>
             <div className="relative h-full min-h-[400px] rounded-lg overflow-hidden">
                 <Image 
