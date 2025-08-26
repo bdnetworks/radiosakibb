@@ -9,22 +9,15 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import Image from 'next/image';
-
-const galleryImages = [
-    { src: 'https://picsum.photos/400/600?g=1', alt: 'DJ at work', hint: 'male DJ', className: 'md:col-span-1 md:row-span-2' },
-    { src: 'https://picsum.photos/800/400?g=2', alt: 'Podcast interview', hint: 'podcast interview', className: 'md:col-span-2 md:row-span-1' },
-    { src: 'https://picsum.photos/800/800?g=3', alt: 'Happy listeners', hint: 'friends smiling', className: 'md:col-span-2 md:row-span-2' },
-    { src: 'https://picsum.photos/400/400?g=4', alt: 'On-air light', hint: 'on-air sign', className: 'md:col-span-1 md:row-span-1' },
-    { src: 'https://picsum.photos/400/400?g=5', alt: 'Studio equipment', hint: 'radio studio', className: 'md:col-span-1 md:row-span-1' },
-    { src: 'https://picsum.photos/400/400?g=6', alt: 'Team members', hint: 'radio team', className: 'md:col-span-1 md:row-span-1' },
-    { src: 'https://picsum.photos/400/400?g=7', alt: 'Listener enjoying music', hint: 'person headphones', className: 'md:col-span-1 md:row-span-1' },
-];
+import { getGalleryData } from '@/lib/data';
 
 export default function RadioGallery() {
+    const galleryData = getGalleryData();
+    const { title, galleryImages } = galleryData;
     return (
         <section className="py-12">
             <div className="text-center mb-8">
-                <h2 className="text-3xl font-headline font-bold text-primary">RadioSakib Galleries</h2>
+                <h2 className="text-3xl font-headline font-bold text-primary">{title}</h2>
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             

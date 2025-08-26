@@ -1,15 +1,24 @@
 import type { Post } from '@/lib/types';
 import postsData from '@/data/posts.json';
+import headerData from '@/data/header.json';
+import heroSliderData from '@/data/heroSlider.json';
+import homePageData from '@/data/homePage.json';
+import scheduleData from '@/data/schedule.json';
+import teamData from '@/data/team.json';
+import galleryData from '@/data/gallery.json';
+import radioData from '@/data/radio.json';
+import footerData from '@/data/footer.json';
 
 const posts: Post[] = postsData as Post[];
 
-export const navLinks = [
-  { name: 'Home', href: '/' },
-  { name: 'About Us', href: '/about' },
-  { name: 'Contact Us', href: '/contact' },
-  { name: 'Privacy Policy', href: '/privacy' },
-  { name: 'Admin', href: '/admin' },
-];
+export const getHeaderData = () => headerData;
+export const getHeroSliderData = () => heroSliderData;
+export const getHomePageData = () => homePageData;
+export const getScheduleData = () => scheduleData;
+export const getTeamData = () => teamData;
+export const getGalleryData = () => galleryData;
+export const getRadioData = () => radioData;
+export const getFooterData = () => footerData;
 
 export const getPosts = (): Post[] => {
     return posts;

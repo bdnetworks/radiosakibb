@@ -11,21 +11,25 @@ import { cn } from '@/lib/utils';
 import StickyAudioPlayer from './StickyAudioPlayer';
 import { useAppContext } from './AppContext';
 import { useScrollDirection } from '@/hooks/useScrollDirection';
+import { getHeaderData } from '@/lib/data';
 
-const navLinks = [
-  { name: 'Home', href: '/', icon: Home },
-  { name: 'About Us', href: '/about', icon: Info },
-  { name: 'Song Request', href: '/song-request', icon: Music },
-  { name: 'Contact Us', href: '/contact', icon: Mic },
-  { name: 'Privacy Policy', href: '/privacy', icon: Shield },
-];
+// A helper to map icon names from JSON to actual components
+const iconMap: { [key: string]: React.ElementType } = {
+  Home,
+  Info,
+  Music,
+  Mic,
+  Shield,
+};
 
 export default function Header() {
   const { setIsHeaderPlayerVisible } = useAppContext();
   const [isStickyPlayerVisible, setIsStickyPlayerVisible] = useState(false);
   const scrollDirection = useScrollDirection();
-  
   const [isAtTop, setIsAtTop] = useState(true);
+
+  const headerData = getHeaderData();
+  const { logo, navLinks, sponsorButton } = headerData;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,10 +60,10 @@ export default function Header() {
       >
         <div className="container mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2" prefetch={false}>
+          <Link href={logo.href} className="flex items-center gap-2" prefetch={false}>
             <Image
-                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSg3Q0S_ao-A0Qp4A-0vQFr1LSB2VO0K8EXXMZYs0zEX_9w4y2Msnz3B6-vFfS2l5nF18sI-qPhT54k2E_ZAFmX4iS9SLIas5Xp2l8T-L1sY_8t7fDk8Yc1u_kU8F1j4u_9qM/s320/Radio%20Sakib%20Reborn%20Logo.png"
-                alt="Radio Sakib Reborn"
+                src={logo.src}
+                alt={logo.alt}
                 width={120}
                 height={30}
                 className="h-auto"
@@ -68,22 +72,25 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-4 md:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="transition-colors hover:text-primary text-foreground/80 flex items-center gap-1 text-sm font-medium"
-              >
-                <link.icon className="h-4 w-4" />
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const IconComponent = iconMap[link.icon];
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="transition-colors hover:text-primary text-foreground/80 flex items-center gap-1 text-sm font-medium"
+                >
+                  {IconComponent && <IconComponent className="h-4 w-4" />}
+                  {link.name}
+                </Link>
+              );
+            })}
             <div className="flex items-center gap-2">
                 <AudioPlayer />
             </div>
              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
                 <Handshake className="mr-2 h-4 w-4" />
-                Become a Sponsor
+                {sponsorButton.text}
             </Button>
           </nav>
           
@@ -98,10 +105,10 @@ export default function Header() {
               </SheetTrigger>
               <SheetContent side="left">
                 <div className="flex flex-col gap-4 p-4">
-                <Link href="/" className="mb-4" prefetch={false}>
+                <Link href={logo.href} className="mb-4" prefetch={false}>
                     <Image
-                      src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSg3Q0S_ao-A0Qp4A-0vQFr1LSB2VO0K8EXXMZYs0zEX_9w4y2Msnz3B6-vFfS2l5nF18sI-qPhT54k2E_ZAFmX4iS9SLIas5Xp2l8T-L1sY_8t7fDk8Yc1u_kU8F1j4u_9qM/s320/Radio%20Sakib%20Reborn%20Logo.png"
-                      alt="Radio Sakib Reborn"
+                      src={logo.src}
+                      alt={logo.alt}
                       width={150}
                       height={38}
                       className="h-auto"
@@ -111,17 +118,20 @@ export default function Header() {
                     <AudioPlayer />
                   </div>
                   <nav className="flex flex-col gap-2">
-                    {navLinks.map((link) => (
-                      <Button key={link.name} variant="ghost" className="justify-start gap-2" asChild>
-                        <Link href={link.href}>
-                          <link.icon className="h-4 w-4" />
-                          {link.name}
-                        </Link>
-                      </Button>
-                    ))}
+                    {navLinks.map((link) => {
+                       const IconComponent = iconMap[link.icon];
+                       return (
+                        <Button key={link.name} variant="ghost" className="justify-start gap-2" asChild>
+                          <Link href={link.href}>
+                            {IconComponent && <IconComponent className="h-4 w-4" />}
+                            {link.name}
+                          </Link>
+                        </Button>
+                      )
+                    })}
                     <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 mt-4">
                         <Handshake className="mr-2 h-4 w-4" />
-                        Become a Sponsor
+                        {sponsorButton.text}
                     </Button>
                   </nav>
                 </div>

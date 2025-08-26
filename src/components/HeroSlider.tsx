@@ -9,38 +9,11 @@ import Image from 'next/image';
 import { Button } from './ui/button';
 import { Eye } from 'lucide-react';
 import Link from 'next/link';
-
-const slides = [
-  {
-    image: 'https://picsum.photos/1200/800',
-    hint: 'DJ mixing console',
-    titleLine1: 'RADIO SAKIB LIVE',
-    titleLine2: 'RADIO STATION',
-    description: 'Listen with the ears & understand with the heart',
-    buttonText: 'LIVE ON RADIOBOX',
-    buttonLink: '#'
-  },
-  {
-    image: 'https://picsum.photos/1200/800',
-    hint: 'live music',
-    titleLine1: 'Live Shows',
-    titleLine2: 'Every Weekend',
-    description: 'Tune in for exclusive live performances and DJ sets.',
-    buttonText: 'View Schedule',
-    buttonLink: '#'
-  },
-  {
-    image: 'https://picsum.photos/1200/800',
-    hint: 'podcast microphone',
-    titleLine1: 'New Podcasts',
-    titleLine2: 'Weekly',
-    description: 'Discover new stories and insights from our amazing hosts.',
-    buttonText: 'Explore Podcasts',
-    buttonLink: '#'
-  },
-];
+import { getHeroSliderData } from '@/lib/data';
 
 export default function HeroSlider() {
+  const slides = getHeroSliderData();
+
   return (
     <section className="w-full">
       <Carousel

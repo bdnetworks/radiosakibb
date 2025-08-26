@@ -15,7 +15,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-
+import { getRadioData } from '@/lib/data';
 
 /**
  * Output schema for the audio source flow.
@@ -46,10 +46,10 @@ const getAudioSourceFlow = ai.defineFlow(
     outputSchema: AudioSourceOutputSchema,
   },
   async () => {
-    // In a real application, you might fetch this URL from a database
-    // or a configuration management service like Firebase Remote Config.
+    // Data is now fetched from a central JSON file.
+    const radioData = getRadioData();
     return {
-        url: 'https://stream.radiosakib.net/8000/stream'
+        url: radioData.streamUrl
     };
   }
 );
