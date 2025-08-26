@@ -30,7 +30,8 @@ export default function RootLayout({
                   try {
                     const storedTheme = window.localStorage.getItem('theme');
                     if (storedTheme) return storedTheme;
-                    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                    // Default to dark mode if no theme is stored and system preference isn't set
+                    return 'dark';
                   } catch (e) {
                     return 'dark'; // Default to dark if localStorage is unavailable
                   }
