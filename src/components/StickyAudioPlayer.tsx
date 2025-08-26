@@ -15,11 +15,11 @@ export default function StickyAudioPlayer({ audioSrc, isVisible }: StickyAudioPl
         isVisible ? 'translate-y-0' : '-translate-y-full'
       )}
     >
-      <div className="header-footer-bg animate-gradient-xy flex items-center justify-between gap-4 border-b-4 border-primary p-2 text-white shadow-lg">
+      <div className="header-footer-bg flex items-center justify-between gap-4 border-b-4 border-primary p-2 text-white shadow-lg">
         <div className="container mx-auto flex max-w-6xl items-center justify-between">
             <div className="flex items-center gap-3">
               <Music4 className="h-8 w-8 animate-pulse text-primary-foreground" />
-              <div className="font-headline text-lg font-bold text-primary-foreground">
+              <div className="hidden sm:block font-headline text-lg font-bold text-primary-foreground">
                 Now Playing
               </div>
             </div>
@@ -38,24 +38,7 @@ export default function StickyAudioPlayer({ audioSrc, isVisible }: StickyAudioPl
             )}
         </div>
       </div>
-      <style jsx>{`
-        .animate-gradient-xy {
-          background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-          background-size: 400% 400%;
-          animation: gradient 15s ease infinite;
-        }
-        
-        @keyframes gradient {
-          0% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-          100% {
-            background-position: 0% 50%;
-          }
-        }
+       <style jsx>{`
         audio::-webkit-media-controls-panel {
             background-color: rgba(0,0,0,0.5);
             border-radius: 9999px;
