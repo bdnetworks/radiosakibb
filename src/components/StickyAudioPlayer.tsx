@@ -1,11 +1,12 @@
 'use client';
 
-import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Music } from 'lucide-react';
 import { useAppContext } from './AppContext';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Slider } from './ui/slider';
+import Link from 'next/link';
 
 export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean }) {
   const { isPlaying, setIsPlaying, volume, setVolume } = useAppContext();
@@ -49,6 +50,12 @@ export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean })
           </div>
 
           <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/song-request">
+                    <Music className="h-5 w-5" />
+                    <span className="sr-only">Request a song</span>
+                </Link>
+            </Button>
              <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon" onClick={toggleMute}>
