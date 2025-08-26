@@ -1,50 +1,84 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, Home, Info, Rss, Mic, Handshake, Headphones } from 'lucide-react';
+import { Menu, Home, Info, Rss, Mic, Handshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Image from 'next/image';
 import AudioPlayer from './AudioPlayer';
+import { useEffect, useState } from 'react';
+import { cn } from '@/lib/utils';
+import StickyAudioPlayer from './StickyAudioPlayer';
 
 const navLinks = [
   { name: 'Home', href: '/', icon: Home },
   { name: 'About Us', href: '/about', icon: Info },
   { name: 'Radio Bushra', href: '#', icon: Rss },
   { name: 'Bangla Fonts', href: '#', icon: Mic },
-  { name: 'Result52', href: '#', icon: Mic},
+  { name: 'Result52', href: '#', icon: Mic },
   { name: 'Contact Us', href: '/contact', icon: Mic },
 ];
 
 export default function Header() {
-  return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-24 items-center justify-between">
-        <div className="flex items-center gap-6">
-            <Link href="/" className="flex items-center gap-2">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary">
-                    <Headphones className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <span className="text-2xl font-bold tracking-tighter" style={{ fontFamily: "'Fredoka One', cursive" }}>
-                    SAKIB
-                </span>
-            </Link>
-        </div>
-        
-        <nav className="hidden items-center gap-6 md:flex">
-          {navLinks.map((link) => (
-              <Link
-              key={link.name}
-              href={link.href}
-              className="transition-colors hover:text-foreground/80 text-foreground/60 flex items-center gap-2 text-sm"
-              >
-              <link.icon className="h-4 w-4" />
-              {link.name}
-              </Link>
-          ))}
-        </nav>
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
-        <div className="flex items-center gap-4">
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down
+        setIsHidden(true);
+      } else {
+        // Scrolling up
+        setIsHidden(false);
+      }
+      setLastScrollY(currentScrollY);
+      setIsScrolled(currentScrollY > 0);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
+  return (
+    <>
+      <header
+        className={cn(
+          'sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-transform duration-300',
+          isHidden ? '-translate-y-full' : 'translate-y-0'
+        )}
+      >
+        <div className="container flex h-24 items-center">
+          {/* Logo */}
+          <div className="flex items-center gap-2 mr-auto">
+              <Link href="/">
+                  <Image
+                      src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSg3Q0S_ao-A0Qp4A-0vQFr1LSB2VO0K8EXXMZYs0zEX_9w4y2Msnz3B6-vFfS2l5nF18sI-qPhT54k2E_ZAFmX4iS9SLIas5Xp2l8T-L1sY_8t7fDk8Yc1u_kU8F1j4u_9qM/s320/Radio%20Sakib%20Reborn%20Logo.png"
+                      alt="Radio Sakib Reborn"
+                      width={200}
+                      height={50}
+                      className="h-auto"
+                  />
+              </Link>
+          </div>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-6 md:flex">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="transition-colors hover:text-foreground/80 text-foreground/60 flex items-center gap-2 text-sm font-medium"
+              >
+                <link.icon className="h-4 w-4" />
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+          
+          <div className="flex items-center gap-4 ml-6">
             <div className="hidden lg:block">
               <AudioPlayer />
             </div>
@@ -52,44 +86,45 @@ export default function Header() {
                 <Handshake className="mr-2 h-4 w-4" />
                 Become a Sponsor
             </Button>
+
             {/* Mobile Nav Trigger */}
             <div className="md:hidden">
-                <Sheet>
+              <Sheet>
                 <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon">
+                  <Button variant="ghost" size="icon">
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">Toggle menu</span>
-                    </Button>
+                  </Button>
                 </SheetTrigger>
                 <SheetContent side="left">
-                    <div className="flex flex-col gap-4 p-4">
-                    <Link href="/" className="mb-4 flex items-center gap-2" prefetch={false}>
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary">
-                            <Headphones className="h-6 w-6 text-primary-foreground" />
-                        </div>
-                        <span className="text-2xl font-bold tracking-tighter" style={{ fontFamily: "'Fredoka One', cursive" }}>
-                            SAKIB
-                        </span>
+                  <div className="flex flex-col gap-4 p-4">
+                  <Link href="/" className="mb-4" prefetch={false}>
+                      <Image
+                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSg3Q0S_ao-A0Qp4A-0vQFr1LSB2VO0K8EXXMZYs0zEX_9w4y2Msnz3B6-vFfS2l5nF18sI-qPhT54k2E_ZAFmX4iS9SLIas5Xp2l8T-L1sY_8t7fDk8Yc1u_kU8F1j4u_9qM/s320/Radio%20Sakib%20Reborn%20Logo.png"
+                        alt="Radio Sakib Reborn"
+                        width={150}
+                        height={38}
+                        className="h-auto"
+                      />
                     </Link>
                     <nav className="flex flex-col gap-2">
-                        {navLinks.map((link) => (
+                      {navLinks.map((link) => (
                         <Button key={link.name} variant="ghost" className="justify-start gap-2" asChild>
-                            <Link href={link.href}>
-                            <link.icon className="h-4 w-4"/>
+                          <Link href={link.href}>
+                            <link.icon className="h-4 w-4" />
                             {link.name}
-                            </Link>
+                          </Link>
                         </Button>
-                        ))}
+                      ))}
                     </nav>
-                     <div className="mt-4 border-t pt-4">
-                        <AudioPlayer />
-                     </div>
-                    </div>
+                  </div>
                 </SheetContent>
-                </Sheet>
+              </Sheet>
             </div>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <StickyAudioPlayer isVisible={isScrolled && !isHidden} />
+    </>
   );
 }

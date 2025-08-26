@@ -4,12 +4,12 @@ import { useEffect, useState, useRef } from 'react';
 import { Play, Pause } from 'lucide-react';
 import { useAppContext } from './AppContext';
 import { cn } from '@/lib/utils';
+import { Button } from './ui/button';
 
 export default function AudioPlayer({ className }: { className?: string }) {
   const [audioSrc, setAudioSrc] = useState<string | undefined>(undefined);
-  const [error, setError] = useState<string | null>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
   const { isPlaying, setIsPlaying } = useAppContext();
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     async function fetchAudioSource() {
@@ -18,7 +18,6 @@ export default function AudioPlayer({ className }: { className?: string }) {
         setAudioSrc(result.url);
       } catch (err) {
         console.error('Error fetching audio source:', err);
-        setError('Could not load audio stream.');
         setAudioSrc('https://stream.radiosakib.net/8000/stream');
       }
     }
@@ -26,14 +25,26 @@ export default function AudioPlayer({ className }: { className?: string }) {
   }, []);
 
   useEffect(() => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.play().catch(e => console.error("Error playing audio:", e));
-      } else {
-        audioRef.current.pause();
+    if(audioRef.current === null) {
+      audioRef.current = new Audio(audioSrc);
+      audioRef.current.preload = 'auto';
+    }
+    if (isPlaying) {
+      audioRef.current.play().catch(e => console.error("Error playing audio:", e));
+    } else {
+      audioRef.current.pause();
+    }
+  }, [isPlaying, audioSrc]);
+
+  // This effect ensures that the audio element is properly cleaned up.
+  useEffect(() => {
+    const audio = audioRef.current;
+    return () => {
+      if (audio) {
+        audio.pause();
       }
     }
-  }, [isPlaying]);
+  }, []);
 
   const togglePlayPause = () => {
     setIsPlaying(!isPlaying);
@@ -41,24 +52,19 @@ export default function AudioPlayer({ className }: { className?: string }) {
 
   return (
     <div className={cn("flex items-center gap-4", className)}>
-        {audioSrc && (
-            <audio ref={audioRef} src={audioSrc} preload="auto" />
-        )}
-        <button
+        <Button
             onClick={togglePlayPause}
-            className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground transition-all hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+            variant="ghost"
+            size="icon"
+            className="h-14 w-14 rounded-full bg-primary/20 text-primary hover:bg-primary/30"
             aria-label={isPlaying ? 'Pause' : 'Play'}
             >
             {isPlaying ? (
-                <Pause className="h-8 w-8" />
+                <Pause className="h-6 w-6 fill-current" />
             ) : (
-                <Play className="h-8 w-8" />
+                <Play className="h-6 w-6 fill-current" />
             )}
-        </button>
-        <div className='hidden sm:block'>
-            <h3 className="font-bold text-lg text-foreground">Listen Live</h3>
-            <p className="text-sm text-muted-foreground">Radio Sakib Reborn</p>
-        </div>
+        </Button>
     </div>
   );
 }
