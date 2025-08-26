@@ -1,31 +1,28 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 
 type Theme = 'light' | 'dark';
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme | undefined>(undefined);
 
   useEffect(() => {
+    // On mount, read the theme from the DOM/localStorage and set the state
     const storedTheme = localStorage.getItem('theme') as Theme | null;
-    // Set dark theme as the default if no preference is stored
-    const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const initialTheme = storedTheme || preferredTheme;
+    const initialTheme = storedTheme || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     setThemeState(initialTheme);
   }, []);
 
-  useEffect(() => {
-    if (theme) {
-      document.documentElement.classList.remove('light', 'dark');
-      document.documentElement.classList.add(theme);
-      localStorage.setItem('theme', theme);
-    }
-  }, [theme]);
-  
-  const setTheme = (newTheme: Theme) => {
+  const setTheme = useCallback((newTheme: Theme) => {
     setThemeState(newTheme);
-  }
+    localStorage.setItem('theme', newTheme);
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []);
 
   return { theme, setTheme };
 }
