@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getPosts } from "@/lib/data";
-import { PlusSquare, FileText, Trash2 } from "lucide-react";
+import { PlusSquare, FileText, Trash2, Pencil } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -42,6 +42,9 @@ export default function AdminPage() {
                         <Link href={`/posts/${post.slug}`} target="_blank">
                           <FileText className="mr-2 h-4 w-4" /> View
                         </Link>
+                    </Button>
+                     <Button variant="outline" size="sm">
+                        <Pencil className="mr-2 h-4 w-4" /> Edit
                     </Button>
                     <Button variant="destructive" size="sm">
                       <Trash2 className="mr-2 h-4 w-4" /> Delete

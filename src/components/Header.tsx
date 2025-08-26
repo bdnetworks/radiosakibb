@@ -90,9 +90,11 @@ export default function Header() {
                 <AudioPlayer />
                 <ThemeToggleButton />
             </div>
-             <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
-                <Handshake className="mr-2 h-4 w-4" />
-                {sponsorButton.text}
+             <Button variant="outline" className="border-primary text-primary hover:bg-primary/10" asChild>
+                <Link href={sponsorButton.href}>
+                  <Handshake className="mr-2 h-4 w-4" />
+                  {sponsorButton.text}
+                </Link>
             </Button>
           </nav>
           
@@ -132,9 +134,11 @@ export default function Header() {
                         </Button>
                       )
                     })}
-                    <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 mt-4">
+                    <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 mt-4" asChild>
+                      <Link href={sponsorButton.href}>
                         <Handshake className="mr-2 h-4 w-4" />
                         {sponsorButton.text}
+                      </Link>
                     </Button>
                   </nav>
                 </div>

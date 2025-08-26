@@ -1,11 +1,10 @@
 import Link from 'next/link';
-import { Home, PlusSquare, Settings } from 'lucide-react';
+import { Home, PlusSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const adminNavLinks = [
     { name: 'Dashboard', href: '/admin', icon: Home },
     { name: 'New Post', href: '/admin/new-post', icon: PlusSquare },
-    { name: 'Settings', href: '#', icon: Settings },
 ]
 
 export default function AdminLayout({
