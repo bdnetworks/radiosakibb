@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 255 90% 96%; /* Light Lavender */
+    --background: 24 80% 96%; /* Light Creamy Orange */
     --foreground: 240 10% 3.9%;
-    --card: 255 90% 94%; /* Slightly darker lavender */
+    --card: 24 80% 94%; /* Slightly darker Creamy Orange */
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 262 83% 58%; /* Deep Vibrant Purple */
-    --primary-foreground: 0 0% 100%;
+    --primary: 22 95% 53%; /* Solid Orange */
+    --primary-foreground: 0 0% 100%; /* White */
     --secondary: 340 82% 93%; /* Soft Pink */
     --secondary-foreground: 240 10% 3.9%;
-    --muted: 255 80% 90%;
+    --muted: 24 80% 90%;
     --muted-foreground: 240 5% 65%;
     --accent: 340 95% 68%; /* Vibrant Pink */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
-    --border: 255 70% 88%;
-    --input: 255 80% 92%;
-    --ring: 262 83% 58%; /* Ring color same as primary */
+    --border: 24 70% 88%;
+    --input: 24 80% 92%;
+    --ring: 22 95% 53%; /* Ring color same as primary */
     --radius: 0.5rem;
   }
 
