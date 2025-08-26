@@ -18,7 +18,7 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   return (
-    <Card className="flex h-full flex-col overflow-hidden border-primary/20 bg-card/80 transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
+    <Card className="flex h-full flex-col overflow-hidden bg-card/80 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 border-border/20 hover:border-primary/40">
       <CardHeader className="p-0">
         <Link href={`/posts/${post.slug}`} prefetch={false} className="group block overflow-hidden">
           <Image
