@@ -15,7 +15,7 @@ export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean })
   return (
     <div
       className={cn(
-        'fixed bottom-0 left-0 right-0 z-50 transition-transform duration-300',
+        'fixed bottom-0 left-0 right-0 z-40 transition-transform duration-300 lg:hidden',
         isVisible ? 'translate-y-0' : 'translate-y-full'
       )}
     >

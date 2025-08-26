@@ -27,6 +27,9 @@ export default function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      
+      setIsScrolled(currentScrollY > 0);
+
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
         // Scrolling down
         setIsHidden(true);
@@ -35,7 +38,6 @@ export default function Header() {
         setIsHidden(false);
       }
       setLastScrollY(currentScrollY);
-      setIsScrolled(currentScrollY > 0);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -79,7 +81,7 @@ export default function Header() {
           </nav>
           
           <div className="flex items-center gap-4 ml-6">
-            <div className="hidden lg:block">
+            <div className={cn("hidden lg:block transition-opacity duration-300", isScrolled ? "opacity-0" : "opacity-100")}>
               <AudioPlayer />
             </div>
             <Button variant="outline" className="hidden sm:flex border-primary text-primary hover:bg-primary/10">
@@ -124,7 +126,7 @@ export default function Header() {
           </div>
         </div>
       </header>
-      <StickyAudioPlayer isVisible={isScrolled && !isHidden} />
+      <StickyAudioPlayer isVisible={isScrolled} />
     </>
   );
 }

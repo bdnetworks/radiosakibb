@@ -9,7 +9,7 @@ import { Button } from './ui/button';
 export default function AudioPlayer({ className }: { className?: string }) {
   const [audioSrc, setAudioSrc] = useState<string | undefined>(undefined);
   const { isPlaying, setIsPlaying } = useAppContext();
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     async function fetchAudioSource() {
@@ -25,14 +25,23 @@ export default function AudioPlayer({ className }: { className?: string }) {
   }, []);
 
   useEffect(() => {
-    if(audioRef.current === null) {
-      audioRef.current = new Audio(audioSrc);
-      audioRef.current.preload = 'auto';
+    if(typeof window !== 'undefined' && !audioRef.current) {
+      audioRef.current = new Audio();
     }
-    if (isPlaying) {
-      audioRef.current.play().catch(e => console.error("Error playing audio:", e));
-    } else {
-      audioRef.current.pause();
+  }, []);
+  
+  useEffect(() => {
+    if (audioRef.current && audioSrc) {
+      if(audioRef.current.src !== audioSrc) {
+        audioRef.current.src = audioSrc;
+        audioRef.current.preload = 'auto';
+      }
+
+      if (isPlaying) {
+        audioRef.current.play().catch(e => console.error("Error playing audio:", e));
+      } else {
+        audioRef.current.pause();
+      }
     }
   }, [isPlaying, audioSrc]);
 
