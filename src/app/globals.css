@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    --background: 39 100% 97%;
+    --background: 24 80% 96%; /* Light cream-orange */
     --foreground: 24 9.8% 10%;
-    --card: 30 100% 99%;
+    --card: 24 75% 94%; /* Slightly darker cream for cards */
     --card-foreground: 24 9.8% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 22 95% 53%;
-    --primary-foreground: 48 94% 98%;
-    --secondary: 35 92% 93%;
+    --popover: 24 80% 96%;
+    --popover-foreground: 24 9.8% 10%;
+    --primary: 22 95% 53%; /* Dark Orange */
+    --primary-foreground: 35 92% 98%;
+    --secondary: 24 80% 90%;
     --secondary-foreground: 24 9.8% 10%;
-    --muted: 35 92% 93%;
+    --muted: 24 80% 90%;
     --muted-foreground: 24 5.4% 60%;
-    --accent: 35 92% 93%;
+    --accent: 24 75% 85%;
     --accent-foreground: 24 9.8% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 30 80% 88%;
-    --input: 30 80% 88%;
+    --border: 24 70% 85%;
+    --input: 24 70% 85%;
     --ring: 22 95% 53%;
   }
 
