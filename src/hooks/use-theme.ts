@@ -9,6 +9,7 @@ export function useTheme() {
 
   useEffect(() => {
     const storedTheme = localStorage.getItem('theme') as Theme | null;
+    // Set dark theme as the default if no preference is stored
     const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     const initialTheme = storedTheme || preferredTheme;
     setThemeState(initialTheme);
