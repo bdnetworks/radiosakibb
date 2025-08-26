@@ -8,6 +8,21 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Slider } from './ui/slider';
 import Link from 'next/link';
 
+function MusicWave() {
+    const { isPlaying } = useAppContext();
+    return (
+        <div className={cn("flex items-center justify-center gap-1 h-8 w-20", isPlaying && 'animate-dance')}>
+            {Array(5).fill(0).map((_, i) => (
+                <div
+                    key={i}
+                    className="wave-bar w-1.5 h-full bg-primary/80 rounded-full"
+                    style={{ animationDelay: `${i * 0.2}s` }}
+                />
+            ))}
+        </div>
+    );
+}
+
 export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean }) {
   const { isPlaying, setIsPlaying, volume, setVolume } = useAppContext();
 
@@ -47,6 +62,10 @@ export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean })
               <p className="font-bold">Radio Sakib</p>
               <p className="text-sm text-muted-foreground">Live Stream</p>
             </div>
+          </div>
+          
+          <div className="hidden md:flex">
+             <MusicWave />
           </div>
 
           <div className="flex items-center gap-2">
