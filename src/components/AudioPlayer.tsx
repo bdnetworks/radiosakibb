@@ -8,7 +8,7 @@ import { Button } from './ui/button';
 
 export default function AudioPlayer({ className }: { className?: string }) {
   const [audioSrc, setAudioSrc] = useState<string | undefined>(undefined);
-  const { isPlaying, setIsPlaying } = useAppContext();
+  const { isPlaying, setIsPlaying, isHeaderPlayerVisible } = useAppContext();
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -65,7 +65,9 @@ export default function AudioPlayer({ className }: { className?: string }) {
             onClick={togglePlayPause}
             variant="ghost"
             size="icon"
-            className="h-14 w-14 rounded-full bg-primary/20 text-primary hover:bg-primary/30"
+            className={cn("h-14 w-14 rounded-full bg-primary/20 text-primary hover:bg-primary/30", {
+              'opacity-0 pointer-events-none': !isHeaderPlayerVisible
+            })}
             aria-label={isPlaying ? 'Pause' : 'Play'}
             >
             {isPlaying ? (

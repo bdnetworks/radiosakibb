@@ -9,6 +9,7 @@ import AudioPlayer from './AudioPlayer';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import StickyAudioPlayer from './StickyAudioPlayer';
+import { useAppContext } from './AppContext';
 
 const navLinks = [
   { name: 'Home', href: '/', icon: Home },
@@ -20,36 +21,43 @@ const navLinks = [
 ];
 
 export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
+  const { setIsHeaderPlayerVisible } = useAppContext();
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
+  const [isStickyPlayerVisible, setIsStickyPlayerVisible] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
-      setIsScrolled(currentScrollY > 0);
-
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      if (currentScrollY <= 100) {
+        setIsHeaderHidden(false);
+        setIsStickyPlayerVisible(false);
+        setIsHeaderPlayerVisible(true);
+      } else if (currentScrollY > lastScrollY) {
         // Scrolling down
-        setIsHidden(true);
+        setIsHeaderHidden(true);
+        setIsStickyPlayerVisible(true);
+        setIsHeaderPlayerVisible(false);
       } else {
         // Scrolling up
-        setIsHidden(false);
+        setIsHeaderHidden(false);
+        setIsStickyPlayerVisible(true);
+        setIsHeaderPlayerVisible(false);
       }
       setLastScrollY(currentScrollY);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, [lastScrollY, setIsHeaderPlayerVisible]);
 
   return (
     <>
       <header
         className={cn(
           'sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-transform duration-300',
-          isHidden ? '-translate-y-full' : 'translate-y-0'
+          isHeaderHidden ? '-translate-y-full' : 'translate-y-0'
         )}
       >
         <div className="container flex h-24 items-center">
@@ -81,7 +89,7 @@ export default function Header() {
           </nav>
           
           <div className="flex items-center gap-4 ml-6">
-            <div className={cn("hidden lg:block transition-opacity duration-300", isScrolled ? "opacity-0" : "opacity-100")}>
+            <div className={cn("hidden lg:block transition-opacity duration-300", isStickyPlayerVisible ? "opacity-0" : "opacity-100")}>
               <AudioPlayer />
             </div>
             <Button variant="outline" className="hidden sm:flex border-primary text-primary hover:bg-primary/10">
@@ -126,7 +134,7 @@ export default function Header() {
           </div>
         </div>
       </header>
-      <StickyAudioPlayer isVisible={isScrolled} />
+      <StickyAudioPlayer isVisible={isStickyPlayerVisible} />
     </>
   );
 }
