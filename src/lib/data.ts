@@ -1,3 +1,4 @@
+
 import type { Post } from '@/lib/types';
 import postsData from '@/data/posts.json';
 import headerData from '@/data/header.json';
