@@ -8,13 +8,16 @@ export default async function Home() {
 
   return (
     <div className="container mx-auto max-w-6xl p-4">
+       <AudioPlayer />
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         <div className="md:col-span-2">
-          <AudioPlayer />
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <PostCard key={post.slug} post={post} />
-            ))}
+          <div className="rounded-lg bg-card/80 p-4 shadow-lg backdrop-blur-sm">
+            <h2 className="mb-4 text-2xl font-bold font-headline text-primary">Recent Posts</h2>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((post) => (
+                <PostCard key={post.slug} post={post} />
+              ))}
+            </div>
           </div>
         </div>
         <aside className="md:col-span-1">
