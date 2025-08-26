@@ -9,7 +9,7 @@ export default async function Home() {
   return (
     <>
       <HeroSlider />
-      <div className="container mx-auto max-w-6xl p-4 space-y-12">
+      <div className="container mx-auto max-w-6xl p-4 space-y-0">
         <AboutSection />
         <RadioSchedule />
         <TeamSection />
