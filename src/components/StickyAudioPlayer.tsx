@@ -1,16 +1,24 @@
 'use client';
 
-import { Play, Pause, Volume2, Maximize2 } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Maximize2 } from 'lucide-react';
 import { useAppContext } from './AppContext';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import { Slider } from './ui/slider';
 
 export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean }) {
-  const { isPlaying, setIsPlaying } = useAppContext();
+  const { isPlaying, setIsPlaying, volume, setVolume } = useAppContext();
 
   const togglePlayPause = () => {
     setIsPlaying(!isPlaying);
   };
+
+  const isMuted = volume === 0;
+
+  const toggleMute = () => {
+    setVolume(isMuted ? 0.75 : 0);
+  }
 
   return (
     <div
@@ -41,9 +49,22 @@ export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean })
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon">
-              <Volume2 className="h-5 w-5" />
-            </Button>
+             <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="ghost" size="icon" onClick={toggleMute}>
+                  {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+                   <span className="sr-only">Volume</span>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-28 p-2 mb-2">
+                <Slider
+                  defaultValue={[volume * 100]}
+                  max={100}
+                  step={1}
+                  onValueChange={(value) => setVolume(value[0] / 100)}
+                />
+              </PopoverContent>
+            </Popover>
             <Button variant="ghost" size="icon">
               <Maximize2 className="h-5 w-5" />
             </Button>

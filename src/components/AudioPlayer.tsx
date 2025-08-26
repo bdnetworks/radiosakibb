@@ -8,7 +8,7 @@ import { Button } from './ui/button';
 
 export default function AudioPlayer({ className }: { className?: string }) {
   const [audioSrc, setAudioSrc] = useState<string | undefined>(undefined);
-  const { isPlaying, setIsPlaying, isHeaderPlayerVisible } = useAppContext();
+  const { isPlaying, setIsPlaying, isHeaderPlayerVisible, volume } = useAppContext();
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -44,6 +44,12 @@ export default function AudioPlayer({ className }: { className?: string }) {
       }
     }
   }, [isPlaying, audioSrc]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
+  }, [volume]);
 
   // This effect ensures that the audio element is properly cleaned up.
   useEffect(() => {
