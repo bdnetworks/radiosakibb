@@ -65,10 +65,6 @@ export default function Header() {
                 className="h-auto"
             />
           </Link>
-          
-          <div className="flex items-center gap-4">
-              <AudioPlayer />
-          </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-6 md:flex">
@@ -82,6 +78,9 @@ export default function Header() {
                 {link.name}
               </Link>
             ))}
+            <div className="flex items-center gap-4">
+                <AudioPlayer />
+            </div>
              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
                 <Handshake className="mr-2 h-4 w-4" />
                 Become a Sponsor
@@ -108,6 +107,9 @@ export default function Header() {
                       className="h-auto"
                     />
                   </Link>
+                  <div className="flex items-center justify-center">
+                    <AudioPlayer />
+                  </div>
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link) => (
                       <Button key={link.name} variant="ghost" className="justify-start gap-2" asChild>
