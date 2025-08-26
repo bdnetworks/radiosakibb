@@ -12,6 +12,7 @@ import StickyAudioPlayer from './StickyAudioPlayer';
 import { useAppContext } from './AppContext';
 import { useScrollDirection } from '@/hooks/useScrollDirection';
 import { getHeaderData } from '@/lib/data';
+import { ThemeToggleButton } from './ThemeToggleButton';
 
 // A helper to map icon names from JSON to actual components
 const iconMap: { [key: string]: React.ElementType } = {
@@ -87,6 +88,7 @@ export default function Header() {
             })}
             <div className="flex items-center gap-2">
                 <AudioPlayer />
+                <ThemeToggleButton />
             </div>
              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
                 <Handshake className="mr-2 h-4 w-4" />
@@ -116,6 +118,7 @@ export default function Header() {
                   </Link>
                   <div className="flex items-center justify-center">
                     <AudioPlayer />
+                    <ThemeToggleButton />
                   </div>
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link) => {
