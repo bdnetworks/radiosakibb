@@ -54,31 +54,31 @@ export default function Header() {
           }
         )}
       >
-        <div className="container mx-auto flex h-24 max-w-6xl items-center justify-between">
+        <div className="container mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2" prefetch={false}>
             <Image
                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSg3Q0S_ao-A0Qp4A-0vQFr1LSB2VO0K8EXXMZYs0zEX_9w4y2Msnz3B6-vFfS2l5nF18sI-qPhT54k2E_ZAFmX4iS9SLIas5Xp2l8T-L1sY_8t7fDk8Yc1u_kU8F1j4u_9qM/s320/Radio%20Sakib%20Reborn%20Logo.png"
                 alt="Radio Sakib Reborn"
-                width={150}
-                height={38}
+                width={120}
+                height={30}
                 className="h-auto"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-4 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="transition-colors hover:text-primary text-foreground/80 flex items-center gap-2 text-sm font-medium"
+                className="transition-colors hover:text-primary text-foreground/80 flex items-center gap-1 text-sm font-medium"
               >
                 <link.icon className="h-4 w-4" />
                 {link.name}
               </Link>
             ))}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
                 <AudioPlayer />
             </div>
              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
@@ -91,8 +91,8 @@ export default function Header() {
           <div className="md:hidden">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-6 w-6" />
+                <Button variant="default" size="icon" className="rounded-full bg-primary h-10 w-10">
+                  <Menu className="h-5 w-5" />
                   <span className="sr-only">Toggle menu</span>
                 </Button>
               </SheetTrigger>
