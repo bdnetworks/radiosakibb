@@ -1,6 +1,6 @@
 'use client';
 
-import { Play, Pause, Volume2, VolumeX, Maximize2 } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { useAppContext } from './AppContext';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
@@ -65,9 +65,6 @@ export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean })
                 />
               </PopoverContent>
             </Popover>
-            <Button variant="ghost" size="icon">
-              <Maximize2 className="h-5 w-5" />
-            </Button>
           </div>
         </div>
       </div>
