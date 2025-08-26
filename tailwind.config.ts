@@ -18,7 +18,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['PT Sans', 'sans-serif'],
-        headline: ['Fredoka One', 'sans-serif'],
+        headline: ['Bangers', 'cursive'],
         code: ['monospace'],
       },
       colors: {
