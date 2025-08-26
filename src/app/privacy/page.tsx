@@ -1,11 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Shield } from "lucide-react";
 
 export default function PrivacyPage() {
   return (
     <div className="container mx-auto max-w-4xl p-4 py-8">
       <Card>
         <CardHeader>
-          <CardTitle className="text-3xl font-headline">Privacy Policy</CardTitle>
+          <div className="flex items-center gap-4">
+            <Shield className="h-10 w-10 text-primary"/>
+            <CardTitle className="text-3xl font-headline">Privacy Policy</CardTitle>
+          </div>
         </CardHeader>
         <CardContent className="prose max-w-none dark:prose-invert">
             <h3>1. Introduction</h3>
