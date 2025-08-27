@@ -1,4 +1,4 @@
-image,hint,titleLine1,titleLine2,description,buttonText,buttonLink
-"https://picsum.photos/1200/800?h=1","DJ mixing console","RADIO SAKIB LIVE","RADIO STATION","Listen with the ears & understand with the heart","LIVE ON RADIOBOX","#"
-"https://picsum.photos/1200/800?h=2","live music","Live Shows","Every Weekend","Tune in for exclusive live performances and DJ sets.","View Schedule","#"
-"https://picsum.photos/1200/800?h=3","podcast microphone","New Podcasts","Weekly","Discover new stories and insights from our amazing hosts.","Explore Podcasts","#"
+order,image,hint,titleLine1,titleLine2,description,buttonText,buttonLink
+1,https://picsum.photos/1920/1080?random=1,radio broadcast,"Welcome to","Radio Sakib Reborn","Your favorite online radio station, reimagined for the modern era. The best music, 24/7.",Listen Live,/
+2,https://picsum.photos/1920/1080?random=2,music festival,"Your Daily Dose","Of Awesome Music","From classic hits to the latest chart-toppers, we have something for everyone. Tune in now!",Our Shows,/schedule
+3,https://picsum.photos/1920/1080?random=3,podcast microphone,"Connect With","Your Community","Join our community of music lovers from around the world. Request songs, dedicate them, and be part of the family.",Request a Song,/song-request
