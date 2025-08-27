@@ -12,7 +12,6 @@ import StickyAudioPlayer from './StickyAudioPlayer';
 import { useAppContext } from './AppContext';
 import { useScrollDirection } from '@/hooks/useScrollDirection';
 import { getHeaderData } from '@/lib/data';
-import { ThemeToggleButton } from './ThemeToggleButton';
 
 const iconMap: { [key: string]: React.ElementType } = {
   Home,
@@ -107,7 +106,6 @@ export default function Header() {
             })}
             <div className="flex items-center gap-2">
                 <AudioPlayer />
-                <ThemeToggleButton />
             </div>
              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10" asChild>
                 <Link href={sponsorButton.href}>
@@ -139,7 +137,6 @@ export default function Header() {
                   </Link>
                   <div className="flex items-center justify-center">
                     <AudioPlayer />
-                    <ThemeToggleButton />
                   </div>
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link: any) => {

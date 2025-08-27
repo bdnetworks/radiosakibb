@@ -48,30 +48,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                function getInitialTheme() {
-                  try {
-                    const storedTheme = window.localStorage.getItem('theme');
-                    if (storedTheme) return storedTheme;
-                    // Default to dark mode if no theme is stored and system preference isn't set
-                    return 'dark';
-                  } catch (e) {
-                    return 'dark'; // Default to dark if localStorage is unavailable
-                  }
-                }
-                const theme = getInitialTheme();
-                if (theme === 'dark') {
-                  document.documentElement.classList.add('dark');
-                }
-              })();
-            `,
-          }}
-        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
