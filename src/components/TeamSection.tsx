@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Carousel,
   CarouselContent,
@@ -50,6 +52,7 @@ export default function TeamSection({ teamMembers }: { teamMembers: any[] }) {
                 plugins={[
                     Autoplay({
                       delay: 3000,
+                      stopOnInteraction: false,
                     }),
                   ]}
                 className="w-full"

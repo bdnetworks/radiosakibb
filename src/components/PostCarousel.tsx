@@ -1,3 +1,5 @@
+'use client';
+
 import type { Post } from '@/lib/types';
 import PostCard from './PostCard';
 import {
@@ -8,6 +10,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { Skeleton } from './ui/skeleton';
+import Autoplay from 'embla-carousel-autoplay';
 
 export default function PostCarousel({ posts }: { posts: Post[] }) {
   if (!posts || posts.length === 0) {
@@ -47,6 +50,12 @@ export default function PostCarousel({ posts }: { posts: Post[] }) {
           align: 'start',
           loop: true,
         }}
+        plugins={[
+            Autoplay({
+              delay: 4000,
+              stopOnInteraction: false,
+            }),
+        ]}
         className="w-full"
       >
         <CarouselContent>
