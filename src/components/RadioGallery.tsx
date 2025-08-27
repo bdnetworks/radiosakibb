@@ -57,13 +57,14 @@ export default function RadioGallery() {
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[minmax(0,_1fr)] gap-4 h-[60vh] max-h-[600px]">
-                {galleryImages.slice(0, 5).map((image: any, index: number) => {
+                {galleryImages.map((image: any, index: number) => {
                     const classMap = [
                         "md:col-span-2 md:row-span-2", // Image 1
                         "md:col-span-1 md:row-span-1", // Image 2
                         "md:col-span-1 md:row-span-1", // Image 3
                         "md:col-span-1 md:row-span-1", // Image 4
-                        "md:col-span-1 md:row-span-1", // Image 5
+                        "md.col-span-1 md:row-span-1", // Image 5
+                        "md:col-span-1 md:row-span-1", // Image 6
                      ];
 
                     return (
