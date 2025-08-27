@@ -52,11 +52,11 @@ export default function RadioGallery() {
     
     const imageClasses = [
         "md:col-span-2 md:row-span-2", // Image 1 (Large)
-        "md:col-span-1 md:row-span-1", // Image 2
-        "md:col-span-1 md:row-span-1", // Image 3
-        "md:col-span-1 md:row-span-1", // Image 4
-        "md:col-span-1 md:row-span-1", // Image 5
-        "md:hidden", // Image 6 is hidden on desktop to make the grid perfect
+        "",                           // Image 2
+        "",                           // Image 3
+        "",                           // Image 4
+        "",                           // Image 5
+        "",                           // Image 6
     ];
     
     return (
@@ -66,8 +66,8 @@ export default function RadioGallery() {
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 auto-rows-[200px] gap-2 sm:gap-4">
-                {galleryImages.slice(0, 5).map((image: any, index: number) => {
+            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[200px] gap-4">
+                {galleryImages.slice(0, 6).map((image: any, index: number) => {
                     return (
                         <div key={index} className={cn(
                             "relative rounded-lg overflow-hidden group", 
