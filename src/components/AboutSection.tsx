@@ -35,7 +35,7 @@ export default function AboutSection({ homePageData }: { homePageData: any }) {
     const { aboutSection } = homePageData;
 
     return (
-        <section className="py-4 md:py-6">
+        <section className="py-12 md:py-16">
             <div className="container mx-auto max-w-6xl p-4">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                     {/* Image Section - remains single column on mobile, first column on desktop */}
