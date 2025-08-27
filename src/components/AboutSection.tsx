@@ -21,16 +21,16 @@ export default function AboutSection() {
     }, []);
 
     if (loading) {
-        return <section className="py-16 md:py-24">Loading...</section>;
+        return <section className="py-12 md:py-16">Loading...</section>;
     }
     
     const { aboutSection } = homePageData;
 
     return (
-        <section className="py-16 md:py-24">
+        <section className="py-12 md:py-16">
             <div className="container mx-auto max-w-6xl p-4">
-                <div className="grid md:grid-cols-2 gap-12 items-center">
-                    <div className="relative h-[450px] w-full rounded-lg overflow-hidden group shadow-lg">
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                    <div className="relative h-80 w-full rounded-lg overflow-hidden group shadow-lg">
                         <Image 
                             src={aboutSection.image.src}
                             alt={aboutSection.image.alt}
@@ -41,7 +41,7 @@ export default function AboutSection() {
                     </div>
                     <div>
                          <h2 className="text-3xl font-headline font-bold text-primary mb-4">{aboutSection.title}</h2>
-                        <div className="prose prose-lg dark:prose-invert max-w-none text-muted-foreground space-y-4">
+                        <div className="text-muted-foreground space-y-4">
                              <p>
                                 {aboutSection.description1}
                             </p>
@@ -49,7 +49,7 @@ export default function AboutSection() {
                                 {aboutSection.description2}
                             </p>
                         </div>
-                        <Button asChild size="lg" className="mt-8">
+                        <Button asChild size="lg" className="mt-6">
                             <Link href={aboutSection.button.href}>{aboutSection.button.text}</Link>
                         </Button>
                     </div>
