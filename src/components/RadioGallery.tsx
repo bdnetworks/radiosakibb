@@ -35,9 +35,8 @@ export default function RadioGallery() {
     useEffect(() => {
         async function loadData() {
             const rawData = await getGalleryData();
-            // Assuming the title is static for now as it's not in the CSV
             const title = "RadioSakib Galleries";
-            setGalleryData({ title, galleryImages: rawData.slice(0, 6) }); // Ensure we only use 6 images
+            setGalleryData({ title, galleryImages: rawData.slice(0, 6) });
             setLoading(false);
         }
         loadData();
@@ -52,12 +51,12 @@ export default function RadioGallery() {
     const { title, galleryImages } = galleryData;
     
     const imageClasses = [
-        "md:col-span-2 md:row-span-2", // Large
-        "md:col-span-1 md:row-span-1", // Small
-        "md:col-span-1 md:row-span-1", // Small
-        "md:col-span-1 md:row-span-2", // Medium Tall
-        "md:col-span-1 md:row-span-1", // Small
-        "md:col-span-1 md:row-span-1", // Small
+        "md:col-span-2 md:row-span-2", // Large image
+        "md:col-span-1 md:row-span-1",
+        "md:col-span-1 md:row-span-1",
+        "md:col-span-1 md:row-span-1",
+        "md:col-span-1 md:row-span-1",
+        "md:col-span-2 md:row-span-1", // Wide image
     ];
     
     return (
@@ -67,7 +66,7 @@ export default function RadioGallery() {
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[200px] gap-2 sm:gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 auto-rows-[200px] gap-2 sm:gap-4">
                 {galleryImages.map((image: any, index: number) => {
                     return (
                         <div key={index} className={cn(
@@ -80,7 +79,7 @@ export default function RadioGallery() {
                                 fill
                                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                                 data-ai-hint={image.hint}
-                                sizes="(max-width: 768px) 50vw, 33vw"
+                                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                             />
                             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors"></div>
                         </div>
