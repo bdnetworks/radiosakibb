@@ -27,37 +27,32 @@ export default function AboutSection() {
     const { aboutSection } = homePageData;
 
     return (
-        <section className="relative py-16 md:py-24 overflow-hidden">
-             <div className="absolute inset-0">
-                <Image 
-                    src={aboutSection.image.src}
-                    alt={aboutSection.image.alt}
-                    fill
-                    className="object-cover w-full h-full opacity-20"
-                    data-ai-hint={aboutSection.image.hint}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/50"></div>
-             </div>
-            <div className="container mx-auto max-w-6xl p-4 relative z-10">
-                <div className="grid md:grid-cols-5 gap-8 items-center">
-                    <div className="md:col-span-3">
-                         <Card className="bg-card/80 backdrop-blur-sm border-border/20">
-                            <CardContent className="p-8">
-                                <h2 className="text-3xl font-headline font-bold text-primary mb-4">{aboutSection.title}</h2>
-                                <p className="text-muted-foreground mb-4">
-                                    {aboutSection.description1}
-                                </p>
-                                <p className="text-muted-foreground mb-6">
-                                    {aboutSection.description2}
-                                </p>
-                                <Button asChild size="lg">
-                                    <Link href={aboutSection.button.href}>{aboutSection.button.text}</Link>
-                                </Button>
-                            </CardContent>
-                        </Card>
+        <section className="py-16 md:py-24">
+            <div className="container mx-auto max-w-6xl p-4">
+                <div className="grid md:grid-cols-2 gap-12 items-center">
+                    <div className="relative h-[450px] w-full rounded-lg overflow-hidden group shadow-lg">
+                        <Image 
+                            src={aboutSection.image.src}
+                            alt={aboutSection.image.alt}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                            data-ai-hint={aboutSection.image.hint}
+                        />
                     </div>
-                    {/* The right column can be left empty or used for another small element if needed */}
-                    <div className="md:col-span-2"></div>
+                    <div>
+                         <h2 className="text-3xl font-headline font-bold text-primary mb-4">{aboutSection.title}</h2>
+                        <div className="prose prose-lg dark:prose-invert max-w-none text-muted-foreground space-y-4">
+                             <p>
+                                {aboutSection.description1}
+                            </p>
+                            <p>
+                                {aboutSection.description2}
+                            </p>
+                        </div>
+                        <Button asChild size="lg" className="mt-8">
+                            <Link href={aboutSection.button.href}>{aboutSection.button.text}</Link>
+                        </Button>
+                    </div>
                 </div>
             </div>
         </section>
