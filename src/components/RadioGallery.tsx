@@ -17,12 +17,12 @@ const GallerySkeleton = () => (
             <Skeleton className="h-8 w-64 mx-auto" />
             <Skeleton className="inline-block w-20 h-1 mt-2 rounded-full" />
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 md:auto-rows-[200px] gap-4">
             <Skeleton className="rounded-lg aspect-square md:col-span-2 md:row-span-2" />
-            <Skeleton className="rounded-lg aspect-square" />
-            <Skeleton className="rounded-lg aspect-square" />
-            <Skeleton className="rounded-lg aspect-square" />
-            <Skeleton className="rounded-lg aspect-square" />
+            <Skeleton className="rounded-lg aspect-square md:aspect-auto" />
+            <Skeleton className="rounded-lg aspect-square md:aspect-auto" />
+            <Skeleton className="rounded-lg aspect-square md:aspect-auto" />
+            <Skeleton className="rounded-lg aspect-square md:aspect-auto" />
         </div>
     </section>
 );
@@ -35,6 +35,7 @@ export default function RadioGallery() {
     useEffect(() => {
         async function loadData() {
             const data = await getGalleryData();
+            // Assuming the title is static as it's not in the CSV
             const title = "RadioSakib Galleries";
             setGalleryData({ title, galleryImages: data });
             setLoading(false);
@@ -50,6 +51,15 @@ export default function RadioGallery() {
 
     const { title, galleryImages } = galleryData;
     
+    const imageClasses = [
+        "md:col-span-2 md:row-span-2", // Image 1 (Large)
+        "",                           // Image 2
+        "md:row-span-2",              // Image 3 (Tall)
+        "",                           // Image 4
+        "",                           // Image 5
+        "",                           // Image 6 - not used in this 5-image layout
+    ];
+    
     return (
         <section className="py-12">
             <div className="text-center mb-8">
@@ -57,21 +67,12 @@ export default function RadioGallery() {
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 md:auto-rows-[200px] gap-4">
-                {galleryImages.slice(0, 6).map((image: any, index: number) => {
-                    const imageClass = [
-                        "md:col-span-2 md:row-span-2", // Image 1 (Large)
-                        "",                           // Image 2
-                        "",                           // Image 3
-                        "",                           // Image 4
-                        "",                           // Image 5
-                        "",                           // Image 6
-                    ];
-
+            <div className="grid grid-cols-2 md:grid-cols-4 md:auto-rows-[200px] gap-4">
+                {galleryImages.slice(0, 5).map((image: any, index: number) => {
                     return (
                         <div key={index} className={cn(
                             "relative rounded-lg overflow-hidden group aspect-square md:aspect-auto", 
-                            imageClass[index]
+                            imageClasses[index]
                         )}>
                             <Image 
                                 src={image.src}
@@ -79,7 +80,7 @@ export default function RadioGallery() {
                                 fill
                                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                                 data-ai-hint={image.hint}
-                                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 200px"
+                                sizes="(max-width: 768px) 50vw, 25vw"
                             />
                             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors"></div>
                         </div>
