@@ -48,7 +48,7 @@ export default function AboutSection() {
     return (
         <section className="py-8 md:py-12">
             <div className="container mx-auto max-w-6xl p-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
                     {/* Image Section */}
                     <div className="relative h-80 w-full rounded-lg overflow-hidden group shadow-lg border-4 border-primary/20 transition-transform duration-500 hover:-rotate-3 hover:scale-105">
                         <Image 
@@ -62,7 +62,7 @@ export default function AboutSection() {
                     </div>
 
                     {/* Content Section */}
-                    <div className="col-span-1">
+                    <div className="lg:col-span-1">
                         <h2 className="text-3xl font-headline font-bold text-primary mb-4">{aboutSection.title}</h2>
                         <p className="text-muted-foreground mb-6">
                             {aboutSection.description1}
@@ -73,7 +73,7 @@ export default function AboutSection() {
                     </div>
 
                     {/* Features Section */}
-                    <div className="col-span-1 md:col-span-2 lg:col-span-1">
+                    <div className="lg:col-span-1">
                         <div className="space-y-4">
                             {features.map((feature, index) => (
                                 <div key={index} className="flex items-start gap-4">
