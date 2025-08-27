@@ -34,9 +34,9 @@ export default function RadioGallery() {
 
     useEffect(() => {
         async function loadData() {
-            const rawData = await getGalleryData();
+            const data = await getGalleryData();
             const title = "RadioSakib Galleries";
-            setGalleryData({ title, galleryImages: rawData });
+            setGalleryData({ title, galleryImages: data });
             setLoading(false);
         }
         loadData();
@@ -56,7 +56,7 @@ export default function RadioGallery() {
         "",                           // Image 3
         "",                           // Image 4
         "",                           // Image 5
-        "",                           // Image 6
+        "md:col-span-2",              // Image 6 (Wide)
     ];
     
     return (
@@ -66,11 +66,11 @@ export default function RadioGallery() {
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[200px] gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-fr gap-4">
                 {galleryImages.slice(0, 6).map((image: any, index: number) => {
                     return (
                         <div key={index} className={cn(
-                            "relative rounded-lg overflow-hidden group", 
+                            "relative rounded-lg overflow-hidden group aspect-square md:aspect-auto", 
                             imageClasses[index]
                         )}>
                             <Image 
@@ -79,7 +79,7 @@ export default function RadioGallery() {
                                 fill
                                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                                 data-ai-hint={image.hint}
-                                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                                sizes="(max-width: 768px) 50vw, 25vw"
                             />
                             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors"></div>
                         </div>
