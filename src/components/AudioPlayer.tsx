@@ -12,7 +12,7 @@ interface RadioData {
 
 export default function AudioPlayer({ className }: { className?: string }) {
   const [radioData, setRadioData] = useState<RadioData | null>(null);
-  const { isPlaying, setIsPlaying, isHeaderPlayerVisible, volume } = useAppContext();
+  const { isPlaying, setIsPlaying, isHeaderPlayerVisible, volume, hasInteracted, setHasInteracted } = useAppContext();
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -36,6 +36,16 @@ export default function AudioPlayer({ className }: { className?: string }) {
       audioRef.current = new Audio();
     }
   }, []);
+
+  // Autoplay effect
+  useEffect(() => {
+    if (audioSrc && !hasInteracted) {
+      // Browsers often require user interaction to play audio.
+      // We can try to play, but it might be blocked.
+      // The user can then click the play button to start.
+      setIsPlaying(true);
+    }
+  }, [audioSrc, hasInteracted, setIsPlaying]);
   
   useEffect(() => {
     if (audioRef.current && audioSrc) {
@@ -45,12 +55,16 @@ export default function AudioPlayer({ className }: { className?: string }) {
       }
 
       if (isPlaying) {
-        audioRef.current.play().catch(e => console.error("Error playing audio:", e));
+        audioRef.current.play().catch(e => {
+            console.error("Error playing audio:", e)
+            // If autoplay fails, set isPlaying to false
+            setIsPlaying(false);
+        });
       } else {
         audioRef.current.pause();
       }
     }
-  }, [isPlaying, audioSrc]);
+  }, [isPlaying, audioSrc, setIsPlaying]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -70,6 +84,7 @@ export default function AudioPlayer({ className }: { className?: string }) {
 
   const togglePlayPause = () => {
     if (audioSrc) {
+      setHasInteracted(true);
       setIsPlaying(!isPlaying);
     }
   };

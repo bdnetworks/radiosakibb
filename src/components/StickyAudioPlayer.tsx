@@ -24,9 +24,10 @@ function MusicWave() {
 }
 
 export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean }) {
-  const { isPlaying, setIsPlaying, volume, setVolume } = useAppContext();
+  const { isPlaying, setIsPlaying, volume, setVolume, setHasInteracted } = useAppContext();
 
   const togglePlayPause = () => {
+    setHasInteracted(true);
     setIsPlaying(!isPlaying);
   };
 
@@ -69,10 +70,10 @@ export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean })
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" asChild>
+            <Button variant="outline" size="sm" asChild>
                 <Link href="/song-request">
-                    <Music className="h-5 w-5" />
-                    <span className="sr-only">Request a song</span>
+                    <Music className="h-4 w-4" />
+                    <span>Request</span>
                 </Link>
             </Button>
              <Popover>

@@ -9,6 +9,8 @@ interface AppContextType {
   setIsHeaderPlayerVisible: React.Dispatch<React.SetStateAction<boolean>>;
   volume: number;
   setVolume: React.Dispatch<React.SetStateAction<number>>;
+  hasInteracted: boolean;
+  setHasInteracted: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -17,12 +19,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isHeaderPlayerVisible, setIsHeaderPlayerVisible] = useState(true);
   const [volume, setVolume] = useState(0.75); // Default volume at 75%
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   return (
     <AppContext.Provider value={{ 
       isPlaying, setIsPlaying, 
       isHeaderPlayerVisible, setIsHeaderPlayerVisible,
-      volume, setVolume
+      volume, setVolume,
+      hasInteracted, setHasInteracted
     }}>
       {children}
     </AppContext.Provider>
