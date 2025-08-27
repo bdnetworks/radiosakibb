@@ -3,9 +3,40 @@ import Image from 'next/image';
 import { Button } from './ui/button';
 import Link from 'next/link';
 import { getHomePageData } from '@/lib/data';
+import { useEffect, useState } from 'react';
+
+type AboutSectionData = {
+    title: string;
+    description1: string;
+    description2: string;
+    button: {
+        text: string;
+        href: string;
+    };
+    image: {
+        src: string;
+        alt: string;
+        hint: string;
+    };
+}
 
 export default function AboutSection() {
-    const { aboutSection } = getHomePageData();
+    const [homePageData, setHomePageData] = useState<any>(null);
+
+    useEffect(() => {
+        async function loadData() {
+            const data = await getHomePageData();
+            setHomePageData(data);
+        }
+        loadData();
+    }, []);
+
+    if (!homePageData) {
+        return <section className="py-12">Loading...</section>;
+    }
+    
+    const { aboutSection } = homePageData;
+
     return (
         <section className="py-12">
             <div className="grid md:grid-cols-2 gap-8 items-center">

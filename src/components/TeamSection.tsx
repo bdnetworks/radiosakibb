@@ -10,9 +10,23 @@ import {
 import Autoplay from 'embla-carousel-autoplay';
 import Image from 'next/image';
 import { getTeamData } from '@/lib/data';
+import { useEffect, useState } from 'react';
 
 export default function TeamSection() {
-    const teamMembers = getTeamData();
+    const [teamMembers, setTeamMembers] = useState<any[]>([]);
+
+    useEffect(() => {
+        async function loadData() {
+            const data = await getTeamData();
+            setTeamMembers(data);
+        }
+        loadData();
+    }, []);
+
+    if (!teamMembers.length) {
+        return <section className="py-12">Loading Team...</section>
+    }
+
     return (
         <section className="py-12">
             <div className="text-center mb-8">

@@ -30,8 +30,15 @@ export default function Header() {
   const scrollDirection = useScrollDirection();
   const [isAtTop, setIsAtTop] = useState(true);
 
-  const headerData = getHeaderData();
-  const { logo, navLinks, sponsorButton } = headerData;
+  const [headerData, setHeaderData] = useState<any>(null);
+
+  useEffect(() => {
+    async function loadData() {
+      const data = await getHeaderData();
+      setHeaderData(data);
+    }
+    loadData();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,6 +55,18 @@ export default function Header() {
     handleScroll(); 
     return () => window.removeEventListener('scroll', handleScroll);
   }, [setIsHeaderPlayerVisible, isStickyPlayerVisible]);
+
+  if (!headerData) {
+    return (
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
+          <div>Loading...</div>
+        </div>
+      </header>
+    )
+  }
+
+  const { logo, navLinks, sponsorButton } = headerData;
 
   return (
     <>
@@ -74,7 +93,7 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-4 md:flex">
-            {navLinks.map((link) => {
+            {navLinks.map((link: any) => {
               const IconComponent = iconMap[link.icon];
               return (
                 <Link
@@ -124,7 +143,7 @@ export default function Header() {
                     <ThemeToggleButton />
                   </div>
                   <nav className="flex flex-col gap-2">
-                    {navLinks.map((link) => {
+                    {navLinks.map((link: any) => {
                        const IconComponent = iconMap[link.icon];
                        return (
                         <Button key={link.name} variant="ghost" className="justify-start gap-2" asChild>

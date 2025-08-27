@@ -11,9 +11,23 @@ import { Button } from './ui/button';
 import { Eye } from 'lucide-react';
 import Link from 'next/link';
 import { getHeroSliderData } from '@/lib/data';
+import { useEffect, useState } from 'react';
 
 export default function HeroSlider() {
-  const slides = getHeroSliderData();
+  const [slides, setSlides] = useState<any[]>([]);
+
+  useEffect(() => {
+    async function loadData() {
+        const data = await getHeroSliderData();
+        setSlides(data);
+    }
+    loadData();
+  }, []);
+
+
+  if (!slides.length) {
+    return <section className="w-full h-[70vh] bg-muted flex items-center justify-center">Loading Slides...</section>;
+  }
 
   return (
     <section className="w-full">

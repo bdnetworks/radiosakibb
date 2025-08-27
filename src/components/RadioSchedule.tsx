@@ -6,6 +6,7 @@ import { Card } from "./ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Waves, Mic, Music, Coffee, Moon } from 'lucide-react';
 import { getScheduleData } from '@/lib/data';
+import { useEffect, useState } from 'react';
 
 const iconMap: { [key: string]: React.ElementType } = {
     Waves,
@@ -27,10 +28,25 @@ type Show = {
 };
 
 export default function RadioSchedule() {
-    const scheduleData: Show[] = getScheduleData();
+    const [scheduleData, setScheduleData] = useState<Show[]>([]);
+
+    useEffect(() => {
+        async function loadData() {
+            const data = await getScheduleData();
+            setScheduleData(data);
+        }
+        loadData();
+    }, []);
+
+    if (!scheduleData.length) {
+        return <section className="py-12">Loading Schedule...</section>
+    }
 
     // Get unique days from the schedule
-    const days = [...new Set(scheduleData.map(show => show.day))];
+    const days = [...new Set(scheduleData.map(show => show.day))].sort((a, b) => {
+        const dayOrder = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+        return dayOrder.indexOf(a) - dayOrder.indexOf(b);
+    });
 
     // Helper to group shows by day
     const getShowsByDay = (day: string) => {
@@ -60,7 +76,7 @@ export default function RadioSchedule() {
                     <div className="flex items-center justify-between">
                         <p className="text-sm font-semibold">{show.hosts.join(', ')}</p>
                         <div className="flex items-center">
-                            {show.avatars.map((avatar: string, i: number) => (
+                            {show.avatars && show.avatars.map((avatar: string, i: number) => (
                                  <Avatar key={i} className={`h-10 w-10 border-2 border-primary/50 ${i > 0 ? '-ml-4' : ''}`}>
                                     <AvatarImage src={avatar} alt={show.hosts[i] || 'Host'} />
                                     <AvatarFallback>{show.hosts[i]?.charAt(0) || 'H'}</AvatarFallback>

@@ -3,31 +3,97 @@ import type { Post } from '@/lib/types';
 import { sanityClient } from './sanity-client';
 import { groq } from 'next-sanity';
 
-// Mock data for fallback or initial development
-import postsData from '@/data/posts.json';
-import headerData from '@/data/header.json';
-import heroSliderData from '@/data/heroSlider.json';
-import homePageData from '@/data/homePage.json';
-import scheduleData from '@/data/schedule.json';
-import teamData from '@/data/team.json';
-import galleryData from '@/data/gallery.json';
-import radioData from '@/data/radio.json';
-import footerData from '@/data/footer.json';
+// The JSON files are no longer the primary source of truth.
+// The functions below will now fetch all data from Sanity.
 
-const posts: Post[] = postsData as Post[];
+export async function getHeaderData() {
+  try {
+    return await sanityClient.fetch(
+      groq`*[_type == "header" && id == "main-header"][0]`
+    );
+  } catch (error) {
+    console.error("Failed to fetch header data from Sanity:", error);
+    return null; 
+  }
+}
 
-// Note: For Sanity integration, you'd replace these with API calls.
-// The functions are kept for structural reference and can be updated
-// to fetch data from Sanity.
+export async function getHeroSliderData() {
+  try {
+    return await sanityClient.fetch(
+      groq`*[_type == "heroSlide"] | order(order asc)`
+    );
+  } catch (error) {
+    console.error("Failed to fetch hero slider data from Sanity:", error);
+    return [];
+  }
+}
 
-export const getHeaderData = () => headerData;
-export const getHeroSliderData = () => heroSliderData;
-export const getHomePageData = () => homePageData;
-export const getScheduleData = () => scheduleData;
-export const getTeamData = () => teamData;
-export const getGalleryData = () => galleryData;
-export const getRadioData = () => radioData;
-export const getFooterData = () => footerData;
+export async function getHomePageData() {
+    try {
+        return await sanityClient.fetch(
+        groq`*[_type == "homePage" && id == "main-home"][0]`
+        );
+    } catch (error) {
+        console.error("Failed to fetch home page data from Sanity:", error);
+        return null;
+    }
+}
+
+export async function getScheduleData() {
+    try {
+        return await sanityClient.fetch(
+        groq`*[_type == "schedule"] | order(day, time asc)`
+        );
+    } catch (error) {
+        console.error("Failed to fetch schedule data from Sanity:", error);
+        return [];
+    }
+}
+
+export async function getTeamData() {
+    try {
+        return await sanityClient.fetch(
+        groq`*[_type == "teamMember"] | order(order asc)`
+        );
+    } catch (error) {
+        console.error("Failed to fetch team data from Sanity:", error);
+        return [];
+    }
+}
+
+export async function getGalleryData() {
+    try {
+        return await sanityClient.fetch(
+        groq`*[_type == "gallery" && id == "main-gallery"][0]`
+        );
+    } catch (error) {
+        console.error("Failed to fetch gallery data from Sanity:", error);
+        return null;
+    }
+}
+
+export async function getRadioData() {
+    try {
+        return await sanityClient.fetch(
+        groq`*[_type == "radio" && id == "main-radio"][0]`
+        );
+    } catch (error) {
+        console.error("Failed to fetch radio data from Sanity:", error);
+        return null;
+    }
+}
+
+export async function getFooterData() {
+    try {
+        return await sanityClient.fetch(
+        groq`*[_type == "footer" && id == "main-footer"][0]`
+        );
+    } catch (error) {
+        console.error("Failed to fetch footer data from Sanity:", error);
+        return null;
+    }
+}
+
 
 export async function getPosts(): Promise<Post[]> {
   try {
@@ -47,7 +113,7 @@ export async function getPosts(): Promise<Post[]> {
     );
   } catch (error) {
     console.error("Failed to fetch posts from Sanity:", error);
-    return postsData as Post[]; // Fallback to local data
+    return []; // Fallback to empty array
   }
 }
 
@@ -71,7 +137,7 @@ export async function getPostBySlug(slug: string): Promise<Post | undefined> {
         );
     } catch (error) {
         console.error(`Failed to fetch post '${slug}' from Sanity:`, error);
-        return posts.find((post) => post.slug === slug);
+        return undefined;
     }
 }
 
@@ -84,7 +150,6 @@ export async function getTags(): Promise<string[]> {
         return [...new Set(allTags)];
     } catch (error) {
         console.error("Failed to fetch tags from Sanity:", error);
-        const allTags = posts.flatMap(post => post.tags);
-        return [...new Set(allTags)];
+        return [];
     }
 }

@@ -2,9 +2,23 @@
 'use client';
 import Image from 'next/image';
 import { getGalleryData } from '@/lib/data';
+import { useEffect, useState } from 'react';
 
 export default function RadioGallery() {
-    const galleryData = getGalleryData();
+    const [galleryData, setGalleryData] = useState<any>(null);
+
+    useEffect(() => {
+        async function loadData() {
+            const data = await getGalleryData();
+            setGalleryData(data);
+        }
+        loadData();
+    }, []);
+
+    if (!galleryData) {
+        return <section className="py-12">Loading Gallery...</section>
+    }
+
     const { title, galleryImages } = galleryData;
     return (
         <section className="py-12">
@@ -14,7 +28,7 @@ export default function RadioGallery() {
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 auto-rows-[minmax(0,_250px)]">
-                {galleryImages.map((image, index) => {
+                {galleryImages.map((image: any, index: number) => {
                     let colSpan = 'md:col-span-1';
                     let rowSpan = 'md:row-span-1';
                     if (index === 0) {

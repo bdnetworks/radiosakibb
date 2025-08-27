@@ -1,28 +1,33 @@
 'use client';
-import { getAudioSource } from '@/ai/flows/get-audio-source';
+import { getRadioData } from '@/lib/data';
 import { useEffect, useState, useRef } from 'react';
 import { Play, Pause } from 'lucide-react';
 import { useAppContext } from './AppContext';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 
+interface RadioData {
+  streamUrl: string;
+}
+
 export default function AudioPlayer({ className }: { className?: string }) {
-  const [audioSrc, setAudioSrc] = useState<string | undefined>(undefined);
+  const [radioData, setRadioData] = useState<RadioData | null>(null);
   const { isPlaying, setIsPlaying, isHeaderPlayerVisible, volume } = useAppContext();
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     async function fetchAudioSource() {
       try {
-        const result = await getAudioSource();
-        setAudioSrc(result.url);
+        const result = await getRadioData();
+        setRadioData(result);
       } catch (err) {
         console.error('Error fetching audio source:', err);
-        setAudioSrc('https://stream.zeno.fm/sg1hy1wdlcavv');
       }
     }
     fetchAudioSource();
   }, []);
+
+  const audioSrc = radioData?.streamUrl;
 
   useEffect(() => {
     if(typeof window !== 'undefined' && !audioRef.current) {
@@ -62,7 +67,9 @@ export default function AudioPlayer({ className }: { className?: string }) {
   }, []);
 
   const togglePlayPause = () => {
-    setIsPlaying(!isPlaying);
+    if (audioSrc) {
+      setIsPlaying(!isPlaying);
+    }
   };
 
   return (
@@ -73,6 +80,7 @@ export default function AudioPlayer({ className }: { className?: string }) {
             onClick={togglePlayPause}
             variant="ghost"
             size="icon"
+            disabled={!audioSrc}
             className={cn("h-14 w-14 rounded-full bg-primary/10 text-primary hover:bg-primary/20 border-2 border-primary/20", {
               'pointer-events-none': !isHeaderPlayerVisible
             })}

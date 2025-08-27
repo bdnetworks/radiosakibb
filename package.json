@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postinstall": "cd sanity && npm install"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.14.1",
@@ -37,6 +38,7 @@
     "@radix-ui/react-toast": "^1.2.6",
     "@radix-ui/react-tooltip": "^1.1.8",
     "@sanity/client": "^6.20.2",
+    "@sanity/vision": "^3.50.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
@@ -45,6 +47,7 @@
     "embla-carousel-react": "^8.6.0",
     "firebase": "^11.9.1",
     "genkit": "^1.14.1",
+    "groq": "^3.50.2",
     "lucide-react": "^0.475.0",
     "next": "15.3.3",
     "next-sanity": "^9.4.2",
@@ -54,6 +57,8 @@
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.54.2",
     "recharts": "^2.15.1",
+    "sanity": "^3.50.2",
+    "styled-components": "^6.1.11",
     "tailwind-merge": "^3.0.1",
     "tailwindcss-animate": "^1.0.7",
     "zod": "^3.24.2"
