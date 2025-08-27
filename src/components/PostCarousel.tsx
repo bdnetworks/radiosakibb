@@ -1,4 +1,3 @@
-
 'use client';
 import { getPosts } from '@/lib/data';
 import PostCard from './PostCard';

@@ -59,7 +59,7 @@ export default function AboutSection() {
                         alt={aboutSection.image.alt}
                         fill
                         className="object-cover"
-                        data-ai-hint={aboutdSection.image.hint}
+                        data-ai-hint={aboutSection.image.hint}
                     />
                 </div>
             </div>

@@ -1,5 +1,3 @@
-
-// This file uses server-side code.
 'use server';
 
 /**
@@ -47,8 +45,8 @@ const getAudioSourceFlow = ai.defineFlow(
     outputSchema: AudioSourceOutputSchema,
   },
   async () => {
-    // Data is now fetched from a central JSON file.
-    const radioData = getRadioData();
+    // Data is now fetched from a central YAML file.
+    const radioData = await getRadioData();
     return {
         url: radioData.streamUrl
     };
