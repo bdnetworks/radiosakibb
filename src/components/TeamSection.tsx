@@ -47,13 +47,13 @@ export default function TeamSection() {
                 <CarouselContent>
                     {teamMembers.map((member, index) => (
                         <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/4">
-                             <div className="p-4 text-center">
-                                <div className="relative mx-auto h-60 w-60 mb-4 overflow-hidden rounded-lg">
+                             <div className="p-4 text-center group">
+                                <div className="relative mx-auto h-60 w-60 mb-4 overflow-hidden rounded-lg border-4 border-primary/10 transition-colors group-hover:border-primary/30">
                                     <Image 
                                         src={member.image}
                                         alt={member.name}
                                         fill
-                                        className="object-cover"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-110"
                                         data-ai-hint={member.hint}
                                     />
                                 </div>

@@ -4,13 +4,13 @@ import Image from "next/image";
 export default function AboutPage() {
   return (
     <div className="container mx-auto max-w-5xl p-4 py-8">
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden group">
         <div className="relative h-64 w-full">
             <Image 
                 src="https://picsum.photos/1200/400"
                 alt="Radio Station Control Room"
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
                 data-ai-hint="radio studio control"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />

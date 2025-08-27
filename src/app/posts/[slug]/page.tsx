@@ -33,13 +33,13 @@ export default async function PostPage({ params }: PostPageProps) {
         <article className="md:col-span-2">
           <Card>
             <CardHeader>
-              <div className="mb-4">
+              <div className="mb-4 overflow-hidden rounded-md group">
                 <Image
                   src={post.image}
                   alt={post.title}
                   width={1200}
                   height={600}
-                  className="aspect-video w-full rounded-md object-cover"
+                  className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   data-ai-hint={post.imageHint}
                 />
               </div>

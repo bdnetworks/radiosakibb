@@ -53,12 +53,12 @@ export default function ContactPage() {
                 </form>
             </div>
              <div className="space-y-8">
-                <div className="relative h-64 w-full rounded-lg overflow-hidden">
+                <div className="relative h-64 w-full rounded-lg overflow-hidden group">
                     <Image 
                         src="https://picsum.photos/600/400"
                         alt="Contact us"
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
                         data-ai-hint="telephone booth"
                     />
                 </div>

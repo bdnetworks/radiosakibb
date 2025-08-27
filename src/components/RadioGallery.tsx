@@ -45,8 +45,6 @@ export default function RadioGallery() {
                     if (index === 0) {
                         colSpan = 'md:col-span-2';
                         rowSpan = 'md:row-span-2';
-                    } else if (index === 5) {
-                        colSpan = 'md:col-span-2';
                     }
 
                     return (
@@ -55,7 +53,7 @@ export default function RadioGallery() {
                                 src={image.src}
                                 alt={image.alt}
                                 fill
-                                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                className="object-cover transition-transform duration-500 group-hover:scale-110"
                                 data-ai-hint={image.hint}
                                 sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
                             />

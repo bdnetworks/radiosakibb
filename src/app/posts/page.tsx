@@ -8,13 +8,13 @@ export default async function PostsPage() {
 
   return (
     <div className="container mx-auto max-w-6xl p-4 py-8">
-      <Card className="mb-8 overflow-hidden">
+      <Card className="mb-8 overflow-hidden group">
          <div className="relative h-56 w-full">
             <Image 
                 src="https://picsum.photos/1200/400"
                 alt="Our Blog"
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
                 data-ai-hint="library books"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />

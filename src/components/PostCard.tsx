@@ -18,18 +18,20 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   return (
-    <Card className="flex h-full flex-col overflow-hidden bg-card/80 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 border-border/20 hover:border-primary/40">
+    <Card className="flex h-full flex-col overflow-hidden bg-card/80 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 border-border/20 hover:border-primary/40 group">
       <CardHeader className="p-0">
-        <Link href={`/posts/${post.slug}`} prefetch={false} className="group block overflow-hidden">
-          <Image
-            src={post.image}
-            alt={post.title}
-            width={800}
-            height={400}
-            className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-110"
-            data-ai-hint={post.imageHint}
-          />
-        </Link>
+        <div className="overflow-hidden">
+            <Link href={`/posts/${post.slug}`} prefetch={false} className="block overflow-hidden">
+            <Image
+                src={post.image}
+                alt={post.title}
+                width={800}
+                height={400}
+                className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                data-ai-hint={post.imageHint}
+            />
+            </Link>
+        </div>
       </CardHeader>
       <CardContent className="flex-grow p-4">
         <div className="mb-2 flex flex-wrap gap-2">

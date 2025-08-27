@@ -40,12 +40,12 @@ export default function AboutSection() {
                         <Link href={aboutSection.button.href}>{aboutSection.button.text}</Link>
                     </Button>
                 </div>
-                <div className="relative h-80 rounded-lg overflow-hidden">
+                <div className="relative h-80 rounded-lg overflow-hidden group">
                     <Image 
                         src={aboutSection.image.src}
                         alt={aboutSection.image.alt}
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
                         data-ai-hint={aboutSection.image.hint}
                     />
                 </div>

@@ -21,12 +21,12 @@ export default function SongRequestPage() {
         </CardHeader>
         <CardContent>
            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            <div className="relative h-full min-h-[400px] rounded-lg overflow-hidden">
+            <div className="relative h-full min-h-[400px] rounded-lg overflow-hidden group">
                 <Image 
                     src="https://picsum.photos/600/800?music"
                     alt="Song request"
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
                     data-ai-hint="jukebox music"
                 />
             </div>
