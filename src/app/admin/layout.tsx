@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 
 const adminNavLinks = [
     { name: 'Dashboard', href: '/admin', icon: Home },
-    { name: 'New Post', href: '/admin/new-post', icon: PlusSquare },
 ]
 
 export default function AdminLayout({

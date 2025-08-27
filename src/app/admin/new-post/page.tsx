@@ -10,7 +10,8 @@ export default function NewPostPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold font-headline mb-8">Create New Post</h1>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <p className="mb-8 text-muted-foreground">This feature is currently under construction. Post creation via this UI is not yet implemented.</p>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 opacity-50 pointer-events-none">
         <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
@@ -19,19 +20,19 @@ export default function NewPostPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="title">Post Title</Label>
-                <Input id="title" placeholder="Enter a catchy title for your post" />
+                <Input id="title" placeholder="Enter a catchy title for your post" disabled />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="excerpt">Excerpt</Label>
-                <Textarea id="excerpt" placeholder="A short summary to grab attention" rows={3} />
+                <Textarea id="excerpt" placeholder="A short summary to grab attention" rows={3} disabled />
               </div>
                <div className="space-y-2">
                 <Label htmlFor="content">Main Content</Label>
-                <Textarea id="content" placeholder="Write your full blog post here. You can use HTML for formatting." rows={20} />
+                <Textarea id="content" placeholder="Write your full blog post here. You can use HTML for formatting." rows={20} disabled />
               </div>
             </CardContent>
           </Card>
-          <Button size="lg">
+          <Button size="lg" disabled>
             <Save className="mr-2 h-4 w-4" />
             Save Post
           </Button>
@@ -46,7 +47,7 @@ export default function NewPostPage() {
                  <Upload className="h-8 w-8" />
                  <span>Click to upload</span>
               </div>
-               <Input id="picture" type="file" className="mt-4" />
+               <Input id="picture" type="file" className="mt-4" disabled />
             </CardContent>
           </Card>
            <Card>

@@ -13,13 +13,16 @@ export default async function AdminPage() {
     <div>
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold font-headline">Admin Dashboard</h1>
-        <Button asChild>
+        <Button asChild disabled>
           <Link href="/admin/new-post">
             <PlusSquare className="mr-2 h-4 w-4" />
             Create New Post
           </Link>
         </Button>
       </div>
+       <p className="mb-4 text-muted-foreground">
+        Note: The admin panel is currently for display purposes only. Post creation, editing, and deleting must be done by modifying the CSV files in the `src/data` directory.
+      </p>
 
       <Card>
         <CardHeader>
@@ -44,10 +47,10 @@ export default async function AdminPage() {
                           <FileText className="mr-2 h-4 w-4" /> View
                         </Link>
                     </Button>
-                     <Button variant="outline" size="sm">
+                     <Button variant="outline" size="sm" disabled>
                         <Pencil className="mr-2 h-4 w-4" /> Edit
                     </Button>
-                    <Button variant="destructive" size="sm">
+                    <Button variant="destructive" size="sm" disabled>
                       <Trash2 className="mr-2 h-4 w-4" /> Delete
                     </Button>
                   </div>
@@ -57,7 +60,7 @@ export default async function AdminPage() {
               <div className="text-center py-12">
                 <FileText className="mx-auto h-12 w-12 text-muted-foreground" />
                 <h3 className="mt-4 text-lg font-semibold">No posts yet</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Click "Create New Post" to get started.</p>
+                <p className="mt-1 text-sm text-muted-foreground">You can add posts by editing the `src/data/posts.csv` file.</p>
               </div>
             )}
           </div>
