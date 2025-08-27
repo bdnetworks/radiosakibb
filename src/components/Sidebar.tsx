@@ -1,8 +1,9 @@
 
+'use client';
+
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -11,10 +12,19 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Mail, Facebook, Tag, Users } from "lucide-react"
 import { getTags } from "@/lib/data"
-import Link from "next/link"
+import { useEffect, useState } from "react";
 
 export default function Sidebar() {
-  const tags = getTags();
+  const [tags, setTags] = useState<string[]>([]);
+
+  useEffect(() => {
+    async function loadTags() {
+      const fetchedTags = await getTags();
+      setTags(fetchedTags);
+    }
+    loadTags();
+  }, []);
+
 
   return (
     <div className="space-y-8">

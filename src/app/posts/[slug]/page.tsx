@@ -8,7 +8,7 @@ import { Calendar, UserCircle, Tag } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
 
 export async function generateStaticParams() {
-  const posts = getPosts();
+  const posts = await getPosts();
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -20,8 +20,8 @@ interface PostPageProps {
   };
 }
 
-export default function PostPage({ params }: PostPageProps) {
-  const post = getPostBySlug(params.slug);
+export default async function PostPage({ params }: PostPageProps) {
+  const post = await getPostBySlug(params.slug);
 
   if (!post) {
     notFound();
@@ -65,7 +65,7 @@ export default function PostPage({ params }: PostPageProps) {
               <div className="mt-8 border-t pt-4">
                  <div className="flex items-center gap-2">
                     <Tag className="h-5 w-5 text-muted-foreground" />
-                    {post.tags.map(tag => (
+                    {post.tags && post.tags.map(tag => (
                         <Badge key={tag} variant="secondary" className="capitalize">
                             {tag}
                         </Badge>
