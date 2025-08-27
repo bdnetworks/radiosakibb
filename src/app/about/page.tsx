@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about the mission and history of Radio Sakib Reborn, your favorite online radio station.",
+  description: "Learn about the mission and history of Radio Bushra, your favorite online radio station.",
   alternates: {
     canonical: '/about',
   },
@@ -29,7 +29,7 @@ export default function AboutPage() {
         </div>
         <CardContent className="p-6 prose prose-lg max-w-none dark:prose-invert">
           <p>
-            Welcome to Radio Sakib Reborn, the modern iteration of your favorite online radio station. Our journey began with a simple mission: to share the music we love with a community of listeners around the world.
+            Welcome to Radio Bushra, the modern iteration of your favorite online radio station. Our journey began with a simple mission: to share the music we love with a community of listeners around the world.
           </p>
           <p>
             This new platform is built on the latest technology to provide you with a seamless, high-quality listening experience, whether you're on your desktop or on the go. We are dedicated to curating the best playlists, producing engaging content, and connecting with our audience.

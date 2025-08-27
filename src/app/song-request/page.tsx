@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Song Request",
-    description: "Request your favorite song to be played on Radio Sakib Reborn. Let us know what you want to hear!",
+    description: "Request your favorite song to be played on Radio Bushra. Let us know what you want to hear!",
     alternates: {
         canonical: '/song-request',
     },

@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Blog",
-    description: "Read the latest news, articles, and stories from the team at Radio Sakib Reborn.",
+    description: "Read the latest news, articles, and stories from the team at Radio Bushra.",
     alternates: {
         canonical: '/posts',
     },

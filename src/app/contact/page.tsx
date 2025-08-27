@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Contact Us",
-    description: "Get in touch with Radio Sakib Reborn. Send us a message, find our address, or connect with us on social media.",
+    description: "Get in touch with Radio Bushra. Send us a message, find our address, or connect with us on social media.",
     alternates: {
         canonical: '/contact',
     },
@@ -92,7 +92,7 @@ export default function ContactPage() {
                             <Mail className="h-6 w-6 text-primary mt-1"/>
                             <div>
                                 <h4 className="font-semibold">Email Address</h4>
-                                <p>contact@radiosakib.com</p>
+                                <p>contact@radiobushra.com</p>
                             </div>
                         </div>
                     </div>

@@ -59,7 +59,7 @@ export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean })
               )}
             </Button>
             <div>
-              <p className="font-bold">Radio Sakib</p>
+              <p className="font-bold">Radio Bushra</p>
               <p className="text-sm text-muted-foreground">Live Stream</p>
             </div>
           </div>

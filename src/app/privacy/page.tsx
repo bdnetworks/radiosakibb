@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Privacy Policy",
-    description: "Read the privacy policy for Radio Sakib Reborn to understand how we collect, use, and protect your data.",
+    description: "Read the privacy policy for Radio Bushra to understand how we collect, use, and protect your data.",
     alternates: {
         canonical: '/privacy',
     },

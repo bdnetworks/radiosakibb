@@ -5,20 +5,20 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { AppProvider } from '@/components/AppContext';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://radiosakib.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://radiobushra.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Radio Sakib Reborn',
-    template: `%s | Radio Sakib Reborn`,
+    default: 'Radio Bushra',
+    template: `%s | Radio Bushra`,
   },
-  description: 'A modern recreation of the classic Radio Sakib online radio station. Tune in for the best music and shows.',
+  description: 'A modern online radio station. Tune in for the best music and shows.',
   openGraph: {
-    title: 'Radio Sakib Reborn',
+    title: 'Radio Bushra',
     description: 'The ultimate online radio experience.',
     url: siteUrl,
-    siteName: 'Radio Sakib Reborn',
+    siteName: 'Radio Bushra',
     locale: 'en_US',
     type: 'website',
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: 'Radio Sakib Reborn',
+    title: 'Radio Bushra',
     card: 'summary_large_image',
   },
   icons: {
