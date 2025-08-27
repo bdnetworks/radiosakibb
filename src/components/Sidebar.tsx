@@ -9,9 +9,10 @@ import {
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Mail, Facebook, Tag, Users } from "lucide-react"
+import { Music, Facebook, Tag, Users } from "lucide-react"
 import { getTags } from "@/lib/data"
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function Sidebar() {
   const [tags, setTags] = useState<string[]>([]);
@@ -30,18 +31,17 @@ export default function Sidebar() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg font-headline">
-            <Mail className="h-5 w-5" />
-            Follow by Email
+            <Music className="h-5 w-5" />
+            Request a Song
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="mb-4 text-sm text-muted-foreground">
-            Get new posts delivered directly to your inbox.
+            Got a song you want to hear? Let us know and we'll try to play it!
           </p>
-          <div className="flex w-full items-center space-x-2">
-            <Input type="email" placeholder="Email" />
-            <Button type="submit">Subscribe</Button>
-          </div>
+          <Button className="w-full" asChild>
+            <Link href="/song-request">Go to Request Page</Link>
+          </Button>
         </CardContent>
       </Card>
 
