@@ -12,6 +12,7 @@ import StickyAudioPlayer from './StickyAudioPlayer';
 import { useAppContext } from './AppContext';
 import { useScrollDirection } from '@/hooks/useScrollDirection';
 import { getHeaderData } from '@/lib/data';
+import { Skeleton } from './ui/skeleton';
 
 const iconMap: { [key: string]: React.ElementType } = {
   Home,
@@ -20,6 +21,24 @@ const iconMap: { [key: string]: React.ElementType } = {
   Mic,
   Shield,
 };
+
+const HeaderSkeleton = () => (
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
+            <Skeleton className="h-8 w-32" />
+            <div className="hidden items-center gap-4 md:flex">
+                <Skeleton className="h-6 w-20" />
+                <Skeleton className="h-6 w-20" />
+                <Skeleton className="h-6 w-20" />
+                <Skeleton className="h-14 w-14 rounded-full" />
+                <Skeleton className="h-10 w-32" />
+            </div>
+            <div className="md:hidden">
+                <Skeleton className="h-10 w-10 rounded-full" />
+            </div>
+        </div>
+    </header>
+);
 
 export default function Header() {
   const { setIsHeaderPlayerVisible } = useAppContext();
@@ -55,13 +74,7 @@ export default function Header() {
   }, [setIsHeaderPlayerVisible, isStickyPlayerVisible]);
 
   if (loading) {
-    return (
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
-          <div>Loading...</div>
-        </div>
-      </header>
-    )
+    return <HeaderSkeleton />;
   }
 
   const { logo_src, logo_alt, logo_href, navLinks, sponsorButton } = headerData;
