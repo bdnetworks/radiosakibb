@@ -38,17 +38,20 @@ export default function HeroSlider() {
             {slides.map((slide, index) => (
             <div 
                 key={index}
-                className={cn(
-                    "min-w-0 flex-[0_0_100%] transition-opacity duration-700 ease-in-out",
-                    { "opacity-100": index === selectedIndex, "opacity-0": index !== selectedIndex }
-                )}
+                className="min-w-0 flex-[0_0_100%] relative"
             >
-                <div className="relative h-[80vh] min-h-[500px] md:h-[70vh]">
+                <div className="relative h-[80vh] min-h-[500px] md:h-[70vh] overflow-hidden">
                 <Image
                     src={slide.image}
                     alt={slide.titleLine1}
                     fill
-                    className="object-cover"
+                    className={cn(
+                        'object-cover transition-opacity duration-1000 ease-in-out',
+                        { 
+                            'opacity-100 animate-zoom-in': index === selectedIndex,
+                            'opacity-0': index !== selectedIndex 
+                        }
+                    )}
                     data-ai-hint={slide.hint}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
