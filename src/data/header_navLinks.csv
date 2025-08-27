@@ -1,6 +1,6 @@
 name,href,icon
 Home,/,Home
 About,/about,Info
-Blog,/posts,Mic
-Contact,/contact,Music
-Privacy,/privacy,Shield
+Blog,/posts,Rss
+Song Request,/song-request,BookUser
+Contact,/contact,Phone

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, Home, Info, Rss, Mic, Handshake, Music, Shield } from 'lucide-react';
+import { Menu, Home, Info, Rss, Mic, Handshake, Music, Shield, BookUser, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Image from 'next/image';
@@ -18,8 +18,9 @@ const iconMap: { [key: string]: React.ElementType } = {
   Home,
   Info,
   Music,
-  Mic,
-  Shield,
+  Rss, // for Blog
+  BookUser, // for Song Request
+  Phone, // for Contact
 };
 
 const HeaderSkeleton = () => (
