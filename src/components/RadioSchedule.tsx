@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Waves, Mic, Music, Coffee, Moon } from 'lucide-react';
 import { getScheduleData } from '@/lib/data';
 import { useEffect, useState } from 'react';
+import { cn } from '@/lib/utils';
 
 const iconMap: { [key: string]: React.ElementType } = {
     Waves,
@@ -104,7 +105,7 @@ export default function RadioSchedule() {
 
                 {days.map(day => (
                     <TabsContent key={day} value={day}>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                             {getShowsByDay(day).length > 0 ? (
                                 getShowsByDay(day).map((show, index) => renderShowCard(show, index))
                             ) : (
