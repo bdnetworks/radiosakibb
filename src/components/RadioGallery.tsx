@@ -2,12 +2,40 @@
 import Image from 'next/image';
 import { getGalleryData } from '@/lib/data';
 import { useEffect, useState } from 'react';
+import { Skeleton } from './ui/skeleton';
 
 type GalleryImage = {
     src: string;
     alt: string;
     hint: string;
 }
+
+const gridClasses = [
+    "col-span-2 row-span-2", // 1
+    "col-span-1 row-span-1", // 2
+    "col-span-1 row-span-2", // 3
+    "col-span-1 row-span-1", // 4
+    "col-span-2 row-span-1", // 5
+    "col-span-1 row-span-1", // 6
+    "col-span-1 row-span-1", // 7
+    "col-span-2 row-span-2", // 8
+];
+
+const GallerySkeleton = () => (
+    <section className="py-12">
+        <div className="text-center mb-8">
+            <Skeleton className="h-8 w-64 mx-auto" />
+            <Skeleton className="inline-block w-20 h-1 mt-2 rounded-full" />
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 auto-rows-[minmax(150px,_auto)] md:auto-rows-[minmax(0,_250px)]">
+            {gridClasses.map((gridClass, index) => (
+                <Skeleton key={index} className={`rounded-lg ${gridClass}`} />
+            ))}
+        </div>
+    </section>
+);
+
+
 export default function RadioGallery() {
     const [galleryData, setGalleryData] = useState<{ title: string, galleryImages: GalleryImage[] } | null>(null);
     const [loading, setLoading] = useState(true);
@@ -25,24 +53,12 @@ export default function RadioGallery() {
     }, []);
 
     if (loading) {
-        return <section className="py-12">Loading Gallery...</section>
+        return <GallerySkeleton />;
     }
     
     if (!galleryData) return null;
 
     const { title, galleryImages } = galleryData;
-
-    // Define different spans for a collage effect
-    const gridClasses = [
-        "col-span-2 row-span-2", // 1
-        "col-span-1 row-span-1", // 2
-        "col-span-1 row-span-2", // 3
-        "col-span-1 row-span-1", // 4
-        "col-span-2 row-span-1", // 5
-        "col-span-1 row-span-1", // 6
-        "col-span-1 row-span-1", // 7
-        "col-span-2 row-span-2", // 8
-    ];
     
     return (
         <section className="py-12">

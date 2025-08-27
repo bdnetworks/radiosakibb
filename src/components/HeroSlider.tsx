@@ -9,11 +9,13 @@ import Link from 'next/link';
 import { getHeroSliderData } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { DotButton, useDotButton } from './ui/dot-button';
+import { Skeleton } from './ui/skeleton';
 
 const OPTIONS: EmblaOptionsType = { loop: true };
 
 export default function HeroSlider() {
   const [slides, setSlides] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [emblaRef, emblaApi] = useEmblaCarousel(OPTIONS, [
     Autoplay({ delay: 5000, stopOnInteraction: false }),
   ]);
@@ -24,12 +26,28 @@ export default function HeroSlider() {
     async function loadData() {
         const data = await getHeroSliderData();
         setSlides(data);
+        setLoading(false);
     }
     loadData();
   }, []);
 
-  if (!slides.length) {
-    return <section className="w-full h-[70vh] bg-muted flex items-center justify-center">Loading Slides...</section>;
+  if (loading) {
+    return (
+        <section className="w-full relative">
+            <div className="relative h-[80vh] min-h-[500px] md:h-[70vh] overflow-hidden">
+                <Skeleton className="h-full w-full" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-4">
+                    <div className='flex flex-col items-center'>
+                        <Skeleton className="h-10 w-64 md:h-14 md:w-[400px] mb-2" />
+                        <Skeleton className="h-10 w-56 md:h-14 md:w-[350px] mb-4" />
+                        <Skeleton className="h-6 w-80 md:h-8 md:w-[600px] mb-8" />
+                        <Skeleton className="h-14 w-40 rounded-full" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
   }
 
   return (
@@ -46,8 +64,8 @@ export default function HeroSlider() {
                     alt={slide.titleLine1}
                     fill
                     className={cn(
-                        'object-cover',
-                        index === selectedIndex ? 'animate-zoom-in-out' : ''
+                        'object-cover transition-opacity duration-1000',
+                         index === selectedIndex ? 'opacity-100 animate-zoom-in-out' : 'opacity-0'
                     )}
                     data-ai-hint={slide.hint}
                 />
