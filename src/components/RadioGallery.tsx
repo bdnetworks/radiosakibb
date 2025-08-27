@@ -55,9 +55,9 @@ export default function RadioGallery() {
         "md:col-span-2 md:row-span-2", // Large
         "md:col-span-1 md:row-span-1", // Small
         "md:col-span-1 md:row-span-1", // Small
+        "md:col-span-1 md:row-span-2", // Medium Tall
         "md:col-span-1 md:row-span-1", // Small
         "md:col-span-1 md:row-span-1", // Small
-        "md:col-span-2 md:row-span-1", // Medium Wide
     ];
     
     return (
@@ -67,17 +67,20 @@ export default function RadioGallery() {
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[200px] gap-2 sm:gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[200px] gap-2 sm:gap-4">
                 {galleryImages.map((image: any, index: number) => {
                     return (
-                        <div key={index} className={cn("relative aspect-w-1 aspect-h-1 rounded-lg overflow-hidden group", imageClasses[index % 6])}>
+                        <div key={index} className={cn(
+                            "relative rounded-lg overflow-hidden group", 
+                            imageClasses[index % 6]
+                        )}>
                             <Image 
                                 src={image.src}
                                 alt={image.alt}
                                 fill
                                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                                 data-ai-hint={image.hint}
-                                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                                sizes="(max-width: 768px) 50vw, 33vw"
                             />
                             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors"></div>
                         </div>
