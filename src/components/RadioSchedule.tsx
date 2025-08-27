@@ -1,12 +1,8 @@
-'use client';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Image from 'next/image';
 import { Card } from "./ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Waves, Mic, Music, Coffee, Moon } from 'lucide-react';
-import { getScheduleData } from '@/lib/data';
-import { useEffect, useState } from 'react';
-import { cn } from '@/lib/utils';
 import { Skeleton } from './ui/skeleton';
 
 const iconMap: { [key: string]: React.ElementType } = {
@@ -50,20 +46,9 @@ const ScheduleSkeleton = () => (
 );
 
 
-export default function RadioSchedule() {
-    const [scheduleData, setScheduleData] = useState<Show[]>([]);
-    const [loading, setLoading] = useState(true);
+export default function RadioSchedule({ scheduleData }: { scheduleData: Show[] }) {
 
-    useEffect(() => {
-        async function loadData() {
-            const data = await getScheduleData();
-            setScheduleData(data);
-            setLoading(false);
-        }
-        loadData();
-    }, []);
-
-    if (loading) {
+    if (!scheduleData || scheduleData.length === 0) {
         return <ScheduleSkeleton />;
     }
 
@@ -88,6 +73,7 @@ export default function RadioSchedule() {
                     fill
                     className="object-cover brightness-75 group-hover:brightness-60 transition-all duration-300"
                     data-ai-hint={show.hint}
+                    sizes="(max-width: 640px) 50vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 />
                 <div className="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-t from-black/80 to-transparent">
                     <div className="flex justify-between items-start">

@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     alternates: {
         canonical: '/privacy',
     },
+    openGraph: {
+        title: 'Privacy Policy | Radio Bushra',
+        description: 'Read the privacy policy for Radio Bushra to understand how we collect, use, and protect your data.',
+    },
 };
 
 export default function PrivacyPage() {
@@ -22,7 +26,7 @@ export default function PrivacyPage() {
         </CardHeader>
         <CardContent className="prose max-w-none dark:prose-invert">
             <h3>1. Introduction</h3>
-            <p>Your privacy is important to us. This policy explains what personal data we collect from you and how we use it.</p>
+            <p>Welcome to Radio Bushra. Your privacy is important to us. This policy explains what personal data we collect from you and how we use it.</p>
             
             <h3>2. Data We Collect</h3>
             <p>We may collect information you provide directly to us, such as when you subscribe to our newsletter (your email address). We may also collect anonymous data about your visit, such as your IP address and browser type, to help us improve our service.</p>

@@ -1,4 +1,3 @@
-'use client';
 import {
   Carousel,
   CarouselContent,
@@ -8,8 +7,6 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import Image from 'next/image';
-import { getTeamData } from '@/lib/data';
-import { useEffect, useState } from 'react';
 import { Skeleton } from './ui/skeleton';
 
 const TeamSectionSkeleton = () => (
@@ -34,20 +31,8 @@ const TeamSectionSkeleton = () => (
     </section>
 );
 
-export default function TeamSection() {
-    const [teamMembers, setTeamMembers] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        async function loadData() {
-            const data = await getTeamData();
-            setTeamMembers(data);
-            setLoading(false);
-        }
-        loadData();
-    }, []);
-
-    if (loading) {
+export default function TeamSection({ teamMembers }: { teamMembers: any[] }) {
+    if (!teamMembers || teamMembers.length === 0) {
         return <TeamSectionSkeleton />;
     }
 
@@ -80,6 +65,7 @@ export default function TeamSection() {
                                         fill
                                         className="object-cover transition-transform duration-500 group-hover:scale-110"
                                         data-ai-hint={member.hint}
+                                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                                     />
                                 </div>
                                 <p className="font-bold text-lg">{member.name}</p>

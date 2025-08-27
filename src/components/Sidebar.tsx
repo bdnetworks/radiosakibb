@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Card,
   CardContent,
@@ -9,23 +7,10 @@ import {
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Music, Facebook, Tag, Mic } from "lucide-react"
-import { getTags } from "@/lib/data"
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Sidebar() {
-  const [tags, setTags] = useState<string[]>([]);
-
-  useEffect(() => {
-    async function loadTags() {
-      const fetchedTags = await getTags();
-      setTags(fetchedTags);
-    }
-    loadTags();
-  }, []);
-
-
+export default function Sidebar({ tags }: { tags: string[] }) {
   return (
     <div className="space-y-8">
       <Card>
@@ -98,7 +83,7 @@ export default function Sidebar() {
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
+            {tags && tags.map((tag) => (
                 <Badge key={tag} variant="secondary" className="capitalize hover:bg-accent cursor-pointer">
                     {tag}
                 </Badge>

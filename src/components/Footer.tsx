@@ -1,23 +1,7 @@
-'use client';
-
 import Link from "next/link";
-import { getFooterData } from "@/lib/data";
-import { useEffect, useState } from "react";
 
-export default function Footer() {
-  const [footerData, setFooterData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-      async function loadData() {
-          const data = await getFooterData();
-          setFooterData(data);
-          setLoading(false);
-      }
-      loadData();
-  }, []);
-
-  if (loading) {
+export default function Footer({ footerData }: { footerData: any }) {
+  if (!footerData) {
       return <footer className="mt-auto border-t py-6 md:py-0"></footer>;
   }
 

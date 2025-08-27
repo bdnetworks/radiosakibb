@@ -1,37 +1,25 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import useEmblaCarousel, { EmblaOptionsType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import Image from 'next/image';
 import { Button } from './ui/button';
 import { Eye } from 'lucide-react';
 import Link from 'next/link';
-import { getHeroSliderData } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { DotButton, useDotButton } from './ui/dot-button';
 import { Skeleton } from './ui/skeleton';
 
 const OPTIONS: EmblaOptionsType = { loop: true };
 
-export default function HeroSlider() {
-  const [slides, setSlides] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function HeroSlider({ slides }: { slides: any[] }) {
   const [emblaRef, emblaApi] = useEmblaCarousel(OPTIONS, [
     Autoplay({ delay: 5000, stopOnInteraction: false }),
   ]);
   
   const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(emblaApi);
 
-  useEffect(() => {
-    async function loadData() {
-        const data = await getHeroSliderData();
-        setSlides(data);
-        setLoading(false);
-    }
-    loadData();
-  }, []);
-
-  if (loading) {
+  if (!slides || slides.length === 0) {
     return (
         <section className="w-full relative">
             <div className="relative h-[80vh] min-h-[500px] md:h-[70vh] overflow-hidden">
@@ -63,11 +51,13 @@ export default function HeroSlider() {
                     src={slide.image}
                     alt={slide.titleLine1}
                     fill
+                    priority={index === 0}
                     className={cn(
                         'object-cover transition-opacity duration-1000',
                          index === selectedIndex ? 'opacity-100 animate-zoom-in-out' : 'opacity-0'
                     )}
                     data-ai-hint={slide.hint}
+                    sizes="100vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-4">

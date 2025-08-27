@@ -1,7 +1,4 @@
-'use client';
 import Image from 'next/image';
-import { getGalleryData } from '@/lib/data';
-import { useEffect, useState } from 'react';
 import { Skeleton } from './ui/skeleton';
 import { cn } from '@/lib/utils';
 
@@ -28,24 +25,8 @@ const GallerySkeleton = () => (
 );
 
 
-export default function RadioGallery() {
-    const [galleryData, setGalleryData] = useState<{ title: string, galleryImages: GalleryImage[] } | null>(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        async function loadData() {
-            const data = await getGalleryData();
-            setGalleryData({ title: "Radio Bushra Galleries", galleryImages: data });
-            setLoading(false);
-        }
-        loadData();
-    }, []);
-
-    if (loading) {
-        return <GallerySkeleton />;
-    }
-    
-    if (!galleryData) return null;
+export default function RadioGallery({ galleryData }: { galleryData: { title: string, galleryImages: GalleryImage[] } | null }) {
+    if (!galleryData) return <GallerySkeleton />;
 
     const { title, galleryImages } = galleryData;
     
@@ -63,8 +44,7 @@ export default function RadioGallery() {
                         "md:col-span-1 md:row-span-1", // Image 2
                         "md:col-span-1 md:row-span-1", // Image 3
                         "md:col-span-1 md:row-span-1", // Image 4
-                        "md.col-span-1 md:row-span-1", // Image 5
-                        "md:col-span-1 md:row-span-1", // Image 6
+                        "md:col-span-1 md:row-span-1", // Image 5
                      ];
 
                     return (

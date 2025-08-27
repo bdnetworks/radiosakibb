@@ -10,6 +10,10 @@ export const metadata: Metadata = {
     alternates: {
         canonical: '/posts',
     },
+    openGraph: {
+        title: 'Blog | Radio Bushra',
+        description: 'Read the latest news, articles, and stories from the team at Radio Bushra.',
+    },
 };
 
 export default async function PostsPage() {
@@ -25,6 +29,7 @@ export default async function PostsPage() {
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                 data-ai-hint="library books"
+                sizes="100vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute bottom-0 left-0 p-6">

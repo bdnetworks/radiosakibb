@@ -14,6 +14,10 @@ export const metadata: Metadata = {
     alternates: {
         canonical: '/contact',
     },
+     openGraph: {
+        title: 'Contact Us | Radio Bushra',
+        description: 'Get in touch with Radio Bushra. Send us a message, find our address, or connect with us on social media.',
+    },
 };
 
 export default function ContactPage() {
@@ -69,6 +73,7 @@ export default function ContactPage() {
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-110"
                         data-ai-hint="telephone booth"
+                        sizes="(max-width: 768px) 100vw, 50vw"
                     />
                 </div>
                 <div>

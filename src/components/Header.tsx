@@ -11,7 +11,6 @@ import { cn } from '@/lib/utils';
 import StickyAudioPlayer from './StickyAudioPlayer';
 import { useAppContext } from './AppContext';
 import { useScrollDirection } from '@/hooks/useScrollDirection';
-import { getHeaderData } from '@/lib/data';
 import { Skeleton } from './ui/skeleton';
 
 const iconMap: { [key: string]: React.ElementType } = {
@@ -41,22 +40,11 @@ const HeaderSkeleton = () => (
     </header>
 );
 
-export default function Header() {
+export default function Header({ headerData }: { headerData: any }) {
   const { setIsHeaderPlayerVisible } = useAppContext();
   const [isStickyPlayerVisible, setIsStickyPlayerVisible] = useState(false);
   const scrollDirection = useScrollDirection();
   const [isAtTop, setIsAtTop] = useState(true);
-  const [headerData, setHeaderData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadData() {
-      const data = await getHeaderData();
-      setHeaderData(data);
-      setLoading(false);
-    }
-    loadData();
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,7 +62,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [setIsHeaderPlayerVisible, isStickyPlayerVisible]);
 
-  if (loading) {
+  if (!headerData) {
     return <HeaderSkeleton />;
   }
 
@@ -100,6 +88,7 @@ export default function Header() {
                 width={120}
                 height={30}
                 className="h-auto"
+                priority
             />
           </Link>
 

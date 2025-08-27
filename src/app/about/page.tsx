@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/about',
   },
+   openGraph: {
+    title: 'About Us | Radio Bushra',
+    description: 'Learn about the mission and history of Radio Bushra, your favorite online radio station.',
+  },
 };
 
 export default function AboutPage() {
@@ -21,6 +25,7 @@ export default function AboutPage() {
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                 data-ai-hint="radio studio control"
+                sizes="100vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
             <div className="absolute bottom-0 left-0 p-6">

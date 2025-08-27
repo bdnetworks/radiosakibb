@@ -13,6 +13,10 @@ export const metadata: Metadata = {
     alternates: {
         canonical: '/song-request',
     },
+    openGraph: {
+        title: 'Song Request | Radio Bushra',
+        description: 'Request your favorite song to be played on Radio Bushra. Let us know what you want to hear!',
+    },
 };
 
 export default function SongRequestPage() {
@@ -37,6 +41,7 @@ export default function SongRequestPage() {
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                     data-ai-hint="jukebox music"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                 />
             </div>
             <div>

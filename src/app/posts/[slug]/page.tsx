@@ -8,6 +8,7 @@ import { Calendar, UserCircle, Tag } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
 import type { Metadata } from 'next';
 import type { Post } from '@/lib/types';
+import { getTags } from '@/lib/data';
 
 interface PostPageProps {
   params: {
@@ -22,18 +23,22 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     return {};
   }
 
+  const title = `${post.title} | Radio Bushra`;
+  const description = post.excerpt;
+  const url = `/posts/${post.slug}`;
+
   return {
-    title: post.title,
-    description: post.excerpt,
+    title,
+    description,
     alternates: {
-        canonical: `/posts/${post.slug}`,
+        canonical: url,
     },
     openGraph: {
-        title: post.title,
-        description: post.excerpt,
+        title,
+        description,
         type: 'article',
         publishedTime: post.date,
-        url: `/posts/${post.slug}`,
+        url,
         images: [
             {
                 url: post.image,
@@ -42,6 +47,12 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
                 alt: post.title,
             },
         ],
+    },
+     twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [post.image],
     },
   };
 }
@@ -56,6 +67,7 @@ export async function generateStaticParams() {
 
 export default async function PostPage({ params }: PostPageProps) {
   const post = await getPostBySlug(params.slug);
+  const tags = await getTags();
 
   if (!post) {
     notFound();
@@ -75,6 +87,7 @@ export default async function PostPage({ params }: PostPageProps) {
                   height={600}
                   className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   data-ai-hint={post.imageHint}
+                  priority
                 />
               </div>
               <CardTitle className="text-4xl font-headline leading-tight">
@@ -113,7 +126,7 @@ export default async function PostPage({ params }: PostPageProps) {
           </Card>
         </article>
         <aside className="md:col-span-1">
-          <Sidebar />
+          <Sidebar tags={tags} />
         </aside>
       </div>
     </div>

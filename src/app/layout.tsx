@@ -4,6 +4,21 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { AppProvider } from '@/components/AppContext';
+import { Poppins, PT_Sans } from 'next/font/google';
+import { cn } from '@/lib/utils';
+import { getHeaderData, getFooterData } from '@/lib/data';
+
+const ptSans = PT_Sans({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-pt-sans',
+});
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-poppins',
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://radiobushra.com';
 
@@ -13,10 +28,13 @@ export const metadata: Metadata = {
     default: 'Radio Bushra',
     template: `%s | Radio Bushra`,
   },
-  description: 'A modern online radio station. Tune in for the best music and shows.',
+  description: 'A modern online radio station. Tune in for the best music and shows from Radio Bushra.',
   openGraph: {
-    title: 'Radio Bushra',
-    description: 'The ultimate online radio experience.',
+    title: {
+        default: 'Radio Bushra',
+        template: `%s | Radio Bushra`,
+    },
+    description: 'The ultimate online radio experience from Radio Bushra.',
     url: siteUrl,
     siteName: 'Radio Bushra',
     locale: 'en_US',
@@ -42,25 +60,22 @@ export const metadata: Metadata = {
   }
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headerData = await getHeaderData();
+  const footerData = await getFooterData();
+
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={cn("dark", ptSans.variable, poppins.variable)}>
       <body className="font-body antialiased">
         <AppProvider>
           <div className="relative flex min-h-dvh flex-col bg-background">
-            <Header />
+            <Header headerData={headerData}/>
             <main className="flex-1">{children}</main>
-            <Footer />
+            <Footer footerData={footerData} />
           </div>
           <Toaster />
         </AppProvider>

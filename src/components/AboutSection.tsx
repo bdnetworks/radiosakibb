@@ -1,10 +1,6 @@
-'use client';
-
 import Image from 'next/image';
 import { Button } from './ui/button';
 import Link from 'next/link';
-import { getHomePageData } from '@/lib/data';
-import { useEffect, useState } from 'react';
 import { Skeleton } from './ui/skeleton';
 
 const features = [
@@ -36,51 +32,36 @@ function MusicWave({ index }: { index: number }) {
     );
 }
 
-const AboutSectionSkeleton = () => (
-    <section className="py-8 md:py-12">
-        <div className="container mx-auto max-w-6xl p-4">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                <Skeleton className="relative h-80 w-full rounded-lg lg:col-span-1" />
-                <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="md:col-span-1 space-y-4">
-                        <Skeleton className="h-8 w-3/4" />
-                        <Skeleton className="h-5 w-full" />
-                        <Skeleton className="h-5 w-5/6" />
-                        <Skeleton className="h-12 w-32 mt-4" />
-                    </div>
-                    <div className="md:col-span-1 space-y-6">
-                        {Array(3).fill(0).map((_, index) => (
-                             <div key={index} className="flex items-start gap-4">
-                                <Skeleton className="h-10 w-10 rounded-full" />
-                                <div className='w-full space-y-2'>
-                                    <Skeleton className="h-5 w-3/4" />
-                                    <Skeleton className="h-4 w-full" />
-                                </div>
+export default function AboutSection({ homePageData }: { homePageData: any }) {
+    if (!homePageData) {
+        return (
+            <section className="py-8 md:py-12">
+                <div className="container mx-auto max-w-6xl p-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                        <Skeleton className="relative h-80 w-full rounded-lg lg:col-span-1" />
+                        <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div className="md:col-span-1 space-y-4">
+                                <Skeleton className="h-8 w-3/4" />
+                                <Skeleton className="h-5 w-full" />
+                                <Skeleton className="h-5 w-5/6" />
+                                <Skeleton className="h-12 w-32 mt-4" />
                             </div>
-                        ))}
+                            <div className="md:col-span-1 space-y-6">
+                                {Array(3).fill(0).map((_, index) => (
+                                     <div key={index} className="flex items-start gap-4">
+                                        <Skeleton className="h-10 w-10 rounded-full" />
+                                        <div className='w-full space-y-2'>
+                                            <Skeleton className="h-5 w-3/4" />
+                                            <Skeleton className="h-4 w-full" />
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-);
-
-
-export default function AboutSection() {
-    const [homePageData, setHomePageData] = useState<any>(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        async function loadData() {
-            const data = await getHomePageData();
-            setHomePageData(data);
-            setLoading(false);
-        }
-        loadData();
-    }, []);
-
-    if (loading) {
-        return <AboutSectionSkeleton />;
+            </section>
+        );
     }
     
     const { aboutSection } = homePageData;
@@ -97,6 +78,7 @@ export default function AboutSection() {
                             fill
                             className="object-cover"
                             data-ai-hint={aboutSection.image.hint}
+                            sizes="(max-width: 1024px) 100vw, 33vw"
                         />
                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                     </div>
