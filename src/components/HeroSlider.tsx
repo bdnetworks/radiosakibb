@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import useEmblaCarousel, { EmblaOptionsType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import Image from 'next/image';
@@ -46,11 +46,8 @@ export default function HeroSlider() {
                     alt={slide.titleLine1}
                     fill
                     className={cn(
-                        'object-cover transition-opacity duration-1000 ease-in-out',
-                        { 
-                            'opacity-100 animate-zoom-in': index === selectedIndex,
-                            'opacity-0': index !== selectedIndex 
-                        }
+                        'object-cover',
+                        index === selectedIndex ? 'animate-zoom-in-out' : ''
                     )}
                     data-ai-hint={slide.hint}
                 />
