@@ -49,15 +49,6 @@ export default function RadioGallery() {
 
     const { title, galleryImages } = galleryData;
     
-    const imageClasses = [
-        "md:col-span-2 md:row-span-2",
-        "md:col-span-1 md:row-span-1",
-        "md:col-span-1 md:row-span-1",
-        "md:col-span-1 md:row-span-1",
-        "md:col-span-1 md:row-span-1",
-        "md:col-span-2 md:row-span-1",
-    ];
-    
     return (
         <section className="py-12">
             <div className="text-center mb-8">
@@ -65,20 +56,19 @@ export default function RadioGallery() {
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 md:auto-rows-[200px] gap-4">
-                {galleryImages.slice(0, 6).map((image: any, index: number) => {
+            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[minmax(0,_1fr)] gap-4 h-[60vh] max-h-[600px]">
+                {galleryImages.slice(0, 5).map((image: any, index: number) => {
                     const classMap = [
                         "md:col-span-2 md:row-span-2", // Image 1
                         "md:col-span-1 md:row-span-1", // Image 2
                         "md:col-span-1 md:row-span-1", // Image 3
-                        "md:col-span-1 md:row-span-2", // Image 4 (tall)
+                        "md:col-span-1 md:row-span-1", // Image 4
                         "md:col-span-1 md:row-span-1", // Image 5
-                        "md:col-span-1 md:row-span-1", // Image 6
                      ];
 
                     return (
                         <div key={index} className={cn(
-                            "relative rounded-lg overflow-hidden group aspect-square md:aspect-auto", 
+                            "relative rounded-lg overflow-hidden group", 
                             classMap[index % classMap.length]
                         )}>
                             <Image 
