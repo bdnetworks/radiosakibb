@@ -46,11 +46,11 @@ export default function AboutSection() {
     const { aboutSection } = homePageData;
 
     return (
-        <section className="py-8 md:py-12">
+        <section className="py-8">
             <div className="container mx-auto max-w-6xl p-4">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
                     {/* Image Section */}
-                    <div className="relative h-80 w-full rounded-lg overflow-hidden group shadow-lg border-4 border-primary/20 transition-transform duration-500 hover:-rotate-3 hover:scale-105">
+                    <div className="relative h-80 w-full rounded-lg overflow-hidden group shadow-lg border-4 border-primary/20 transition-transform duration-500 hover:-rotate-3 hover:scale-105 lg:col-span-1">
                         <Image 
                             src={aboutSection.image.src}
                             alt={aboutSection.image.alt}
@@ -61,31 +61,33 @@ export default function AboutSection() {
                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                     </div>
 
-                    {/* Content Section */}
-                    <div className="lg:col-span-1">
-                        <h2 className="text-3xl font-headline font-bold text-primary mb-4">{aboutSection.title}</h2>
-                        <p className="text-muted-foreground mb-6">
-                            {aboutSection.description1}
-                        </p>
-                        <Button asChild size="lg" className="mt-4">
-                            <Link href={aboutSection.button.href}>{aboutSection.button.text}</Link>
-                        </Button>
-                    </div>
+                    {/* Content Section (Mobile: 2 cols) */}
+                    <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                        <div className="md:col-span-1">
+                            <h2 className="text-3xl font-headline font-bold text-primary mb-4">{aboutSection.title}</h2>
+                            <p className="text-muted-foreground mb-6">
+                                {aboutSection.description1}
+                            </p>
+                            <Button asChild size="lg" className="mt-4">
+                                <Link href={aboutSection.button.href}>{aboutSection.button.text}</Link>
+                            </Button>
+                        </div>
 
-                    {/* Features Section */}
-                    <div className="lg:col-span-1">
-                        <div className="space-y-4">
-                            {features.map((feature, index) => (
-                                <div key={index} className="flex items-start gap-4">
-                                    <div className="bg-primary/10 text-primary p-3 rounded-full">
-                                        <feature.icon className="h-6 w-6" />
+                        {/* Features Section */}
+                        <div className="md:col-span-1">
+                            <div className="space-y-4">
+                                {features.map((feature, index) => (
+                                    <div key={index} className="flex items-start gap-4">
+                                        <div className="bg-primary/10 text-primary p-3 rounded-full">
+                                            <feature.icon className="h-6 w-6" />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-semibold text-lg">{feature.title}</h4>
+                                            <p className="text-muted-foreground text-sm">{feature.description}</p>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <h4 className="font-semibold text-lg">{feature.title}</h4>
-                                        <p className="text-muted-foreground text-sm">{feature.description}</p>
-                                    </div>
-                                </div>
-                            ))}
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>
