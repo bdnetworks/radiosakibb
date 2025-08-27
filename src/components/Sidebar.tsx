@@ -6,10 +6,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Music, Facebook, Tag, Users } from "lucide-react"
+import { Music, Facebook, Tag } from "lucide-react"
 import { getTags } from "@/lib/data"
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -57,6 +56,9 @@ export default function Sidebar() {
           <div className="flex h-32 items-center justify-center rounded-md bg-muted">
             <p className="text-sm text-muted-foreground">Facebook Page Plugin</p>
           </div>
+           <Button className="w-full mt-4" asChild>
+            <Link href="https://facebook.com" target="_blank">Like our Page</Link>
+          </Button>
         </CardContent>
       </Card>
       
@@ -75,19 +77,6 @@ export default function Sidebar() {
                 </Badge>
             ))}
           </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg font-headline">
-            <Users className="h-5 w-5" />
-            Total Visitors
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-            <p className="text-4xl font-bold text-foreground">1,234,567</p>
-            <p className="text-sm text-muted-foreground">Pageviews since launch</p>
         </CardContent>
       </Card>
     </div>
