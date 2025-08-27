@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { Card } from "./ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Waves, Mic, Music, Coffee, Moon } from 'lucide-react';
-import { Skeleton } from './ui/skeleton';
 
 const iconMap: { [key: string]: React.ElementType } = {
     Waves,
@@ -24,34 +23,7 @@ type Show = {
     avatars: string[];
 };
 
-const ScheduleSkeleton = () => (
-    <section className="py-6">
-        <div className="text-center mb-8">
-            <Skeleton className="h-8 w-64 mx-auto" />
-            <Skeleton className="inline-block w-20 h-1 mt-2 rounded-full" />
-        </div>
-        <div className="w-full">
-            <div className="grid w-full grid-cols-3 sm:grid-cols-4 md:grid-cols-7 mb-8 h-10 bg-muted rounded-md p-1">
-                {Array(7).fill(0).map((_, i) => (
-                    <Skeleton key={i} className="h-full w-full" />
-                ))}
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {Array(4).fill(0).map((_, index) => (
-                    <Skeleton key={index} className="aspect-[4/3.5] w-full rounded-xl" />
-                ))}
-            </div>
-        </div>
-    </section>
-);
-
-
 export default function RadioSchedule({ scheduleData }: { scheduleData: Show[] }) {
-
-    if (!scheduleData || scheduleData.length === 0) {
-        return <ScheduleSkeleton />;
-    }
-
     // Get unique days from the schedule
     const days = [...new Set(scheduleData.map(show => show.day))].sort((a, b) => {
         const dayOrder = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];

@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { Skeleton } from './ui/skeleton';
 import { cn } from '@/lib/utils';
 
 type GalleryImage = {
@@ -8,25 +7,8 @@ type GalleryImage = {
     hint: string;
 }
 
-const GallerySkeleton = () => (
-    <section className="py-6">
-        <div className="text-center mb-8">
-            <Skeleton className="h-8 w-64 mx-auto" />
-            <Skeleton className="inline-block w-20 h-1 mt-2 rounded-full" />
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 md:auto-rows-[200px] gap-4">
-            <Skeleton className="rounded-lg aspect-square md:col-span-2 md:row-span-2" />
-            <Skeleton className="rounded-lg aspect-square md:aspect-auto" />
-            <Skeleton className="rounded-lg aspect-square md:aspect-auto" />
-            <Skeleton className="rounded-lg aspect-square md:aspect-auto" />
-            <Skeleton className="rounded-lg aspect-square md:aspect-auto" />
-        </div>
-    </section>
-);
-
-
 export default function RadioGallery({ galleryData }: { galleryData: { title: string, galleryImages: GalleryImage[] } | null }) {
-    if (!galleryData) return <GallerySkeleton />;
+    if (!galleryData) return null;
 
     const { title, galleryImages } = galleryData;
     
