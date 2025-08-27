@@ -1,3 +1,4 @@
+'use client';
 
 import Image from 'next/image';
 import { Button } from './ui/button';
@@ -58,7 +59,7 @@ export default function AboutSection() {
                         alt={aboutSection.image.alt}
                         fill
                         className="object-cover"
-                        data-ai-hint={aboutSection.image.hint}
+                        data-ai-hint={aboutdSection.image.hint}
                     />
                 </div>
             </div>

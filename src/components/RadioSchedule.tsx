@@ -106,9 +106,11 @@ export default function RadioSchedule() {
                 {days.map(day => (
                     <TabsContent key={day} value={day}>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                            {getShowsByDay(day).map((show, index) => (
-                                renderShowCard(show, index)
-                            ))}
+                            {getShowsByDay(day).length > 0 ? (
+                                getShowsByDay(day).map((show, index) => renderShowCard(show, index))
+                            ) : (
+                                <p>No shows scheduled for {day}.</p>
+                            )}
                         </div>
                     </TabsContent>
                 ))}

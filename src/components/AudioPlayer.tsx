@@ -1,5 +1,5 @@
 'use client';
-import { getRadioData } from '@/lib/data';
+import { getAudioSource } from '@/ai/flows/get-audio-source';
 import { useEffect, useState, useRef } from 'react';
 import { Play, Pause } from 'lucide-react';
 import { useAppContext } from './AppContext';
@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 
 interface RadioData {
-  streamUrl: string;
+  url: string;
 }
 
 export default function AudioPlayer({ className }: { className?: string }) {
@@ -18,16 +18,18 @@ export default function AudioPlayer({ className }: { className?: string }) {
   useEffect(() => {
     async function fetchAudioSource() {
       try {
-        const result = await getRadioData();
+        const result = await getAudioSource();
         setRadioData(result);
       } catch (err) {
         console.error('Error fetching audio source:', err);
+        // Fallback to a default stream if the AI flow fails
+        setRadioData({ url: "https://stream.zeno.fm/sg1hy1wdlcavv" });
       }
     }
     fetchAudioSource();
   }, []);
 
-  const audioSrc = radioData?.streamUrl;
+  const audioSrc = radioData?.url;
 
   useEffect(() => {
     if(typeof window !== 'undefined' && !audioRef.current) {

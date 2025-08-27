@@ -6,11 +6,19 @@ import { groq } from 'next-sanity';
 // The JSON files are no longer the primary source of truth.
 // The functions below will now fetch all data from Sanity.
 
+const imageUrlBuilder = (source: any) =>
+  sanityClient.config().useCdn ?
+  `https://cdn.sanity.io/images/${sanityClient.config().projectId}/${sanityClient.config().dataset}/${source.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png').replace('-gif', '.gif')}` :
+  source;
+
+
 export async function getHeaderData() {
   try {
-    return await sanityClient.fetch(
+    const data = await sanityClient.fetch(
       groq`*[_type == "header" && id == "main-header"][0]`
     );
+    if (data?.logo?.src) data.logo.src = imageUrlBuilder(data.logo.src);
+    return data;
   } catch (error) {
     console.error("Failed to fetch header data from Sanity:", error);
     return null; 
@@ -19,9 +27,10 @@ export async function getHeaderData() {
 
 export async function getHeroSliderData() {
   try {
-    return await sanityClient.fetch(
-      groq`*[_type == "heroSlide"] | order(order asc)`
+    const data = await sanityClient.fetch(
+      groq`*[_type == "heroSlide"]{..., "image": image.asset->url} | order(order asc)`
     );
+    return data;
   } catch (error) {
     console.error("Failed to fetch hero slider data from Sanity:", error);
     return [];
@@ -30,9 +39,10 @@ export async function getHeroSliderData() {
 
 export async function getHomePageData() {
     try {
-        return await sanityClient.fetch(
-        groq`*[_type == "homePage" && id == "main-home"][0]`
+        const data = await sanityClient.fetch(
+          groq`*[_type == "homePage" && id == "main-home"][0]{..., aboutSection{..., image{..., "src": src.asset->url}}}`
         );
+        return data;
     } catch (error) {
         console.error("Failed to fetch home page data from Sanity:", error);
         return null;
@@ -41,9 +51,10 @@ export async function getHomePageData() {
 
 export async function getScheduleData() {
     try {
-        return await sanityClient.fetch(
-        groq`*[_type == "schedule"] | order(day, time asc)`
+        const data = await sanityClient.fetch(
+          groq`*[_type == "schedule"]{..., "image": image.asset->url, "avatars": avatars[].asset->url} | order(day, time asc)`
         );
+        return data;
     } catch (error) {
         console.error("Failed to fetch schedule data from Sanity:", error);
         return [];
@@ -52,9 +63,10 @@ export async function getScheduleData() {
 
 export async function getTeamData() {
     try {
-        return await sanityClient.fetch(
-        groq`*[_type == "teamMember"] | order(order asc)`
+        const data = await sanityClient.fetch(
+          groq`*[_type == "teamMember"]{..., "image": image.asset->url} | order(order asc)`
         );
+        return data;
     } catch (error) {
         console.error("Failed to fetch team data from Sanity:", error);
         return [];
@@ -63,9 +75,10 @@ export async function getTeamData() {
 
 export async function getGalleryData() {
     try {
-        return await sanityClient.fetch(
-        groq`*[_type == "gallery" && id == "main-gallery"][0]`
+        const data = await sanityClient.fetch(
+          groq`*[_type == "gallery" && id == "main-gallery"][0]{..., galleryImages[]{..., "src": src.asset->url}}`
         );
+        return data;
     } catch (error) {
         console.error("Failed to fetch gallery data from Sanity:", error);
         return null;
