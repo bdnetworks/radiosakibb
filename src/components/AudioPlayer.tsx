@@ -18,7 +18,7 @@ export default function AudioPlayer({ className }: { className?: string }) {
         setAudioSrc(result.url);
       } catch (err) {
         console.error('Error fetching audio source:', err);
-        setAudioSrc('https://stream.radiosakib.net/8000/stream');
+        setAudioSrc('https://stream.zeno.fm/sg1hy1wdlcavv');
       }
     }
     fetchAudioSource();
