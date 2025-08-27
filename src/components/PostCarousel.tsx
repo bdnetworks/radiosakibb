@@ -47,7 +47,7 @@ export default function PostCarousel() {
       >
         <CarouselContent>
           {posts.map((post, index) => (
-            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+            <CarouselItem key={index} className="basis-1/2 lg:basis-1/3">
               <div className="p-1">
                 <PostCard post={post} />
               </div>
