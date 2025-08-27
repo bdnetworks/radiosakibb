@@ -31,6 +31,19 @@ export default function RadioGallery() {
     if (!galleryData) return null;
 
     const { title, galleryImages } = galleryData;
+
+    // Define different spans for a collage effect
+    const gridClasses = [
+        "col-span-2 row-span-2", // 1
+        "col-span-1 row-span-1", // 2
+        "col-span-1 row-span-2", // 3
+        "col-span-1 row-span-1", // 4
+        "col-span-2 row-span-1", // 5
+        "col-span-1 row-span-1", // 6
+        "col-span-1 row-span-1", // 7
+        "col-span-2 row-span-2", // 8
+    ];
+    
     return (
         <section className="py-12">
             <div className="text-center mb-8">
@@ -38,17 +51,12 @@ export default function RadioGallery() {
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 auto-rows-[minmax(0,_250px)]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 auto-rows-[minmax(150px,_auto)] md:auto-rows-[minmax(0,_250px)]">
                 {galleryImages.map((image: any, index: number) => {
-                    let colSpan = 'md:col-span-1';
-                    let rowSpan = 'md:row-span-1';
-                    if (index === 0) {
-                        colSpan = 'md:col-span-2';
-                        rowSpan = 'md:row-span-2';
-                    }
-
+                     // Use modulo to loop through grid classes if there are more images than classes
+                    const gridClass = gridClasses[index % gridClasses.length];
                     return (
-                        <div key={index} className={`relative rounded-lg overflow-hidden group col-span-1 ${colSpan} ${rowSpan}`}>
+                        <div key={index} className={`relative rounded-lg overflow-hidden group ${gridClass}`}>
                             <Image 
                                 src={image.src}
                                 alt={image.alt}
