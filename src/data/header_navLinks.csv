@@ -1,6 +1,7 @@
 name,href,icon
-Home,/,"Home"
-About,/about,"Info"
-Song Request,/song-request,"Music"
-Contact,/contact,"Mic"
-Privacy,/privacy,"Shield"
+Home,/,Home
+About,/about,Info
+Song Request,/song-request,Music
+Contact,/contact,Mic
+Blog,/posts,Rss
+Privacy,/privacy,Shield
