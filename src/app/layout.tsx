@@ -4,11 +4,39 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { AppProvider } from '@/components/AppContext';
-import Script from 'next/script';
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://radiosakib.com';
 
 export const metadata: Metadata = {
-  title: 'Radio Sakib Reborn',
-  description: 'A modern recreation of Radio Sakib',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Radio Sakib Reborn',
+    template: `%s | Radio Sakib Reborn`,
+  },
+  description: 'A modern recreation of the classic Radio Sakib online radio station. Tune in for the best music and shows.',
+  openGraph: {
+    title: 'Radio Sakib Reborn',
+    description: 'The ultimate online radio experience.',
+    url: siteUrl,
+    siteName: 'Radio Sakib Reborn',
+    locale: 'en_US',
+    type: 'website',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  twitter: {
+    title: 'Radio Sakib Reborn',
+    card: 'summary_large_image',
+  },
   icons: {
     icon: '/favicon.ico',
   }

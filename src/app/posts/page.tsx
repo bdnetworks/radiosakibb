@@ -2,6 +2,15 @@ import { getPosts } from "@/lib/data";
 import PostCard from "@/components/PostCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Blog",
+    description: "Read the latest news, articles, and stories from the team at Radio Sakib Reborn.",
+    alternates: {
+        canonical: '/posts',
+    },
+};
 
 export default async function PostsPage() {
   const posts = await getPosts();

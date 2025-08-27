@@ -6,6 +6,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, MessageCircle, Phone, MapPin, Building } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Contact Us",
+    description: "Get in touch with Radio Sakib Reborn. Send us a message, find our address, or connect with us on social media.",
+    alternates: {
+        canonical: '/contact',
+    },
+};
 
 export default function ContactPage() {
   return (

@@ -6,18 +6,52 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, UserCircle, Tag } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
+import type { Metadata } from 'next';
+import type { Post } from '@/lib/types';
+
+interface PostPageProps {
+  params: {
+    slug: string;
+  };
+}
+
+export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
+  const post = await getPostBySlug(params.slug);
+
+  if (!post) {
+    return {};
+  }
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: {
+        canonical: `/posts/${post.slug}`,
+    },
+    openGraph: {
+        title: post.title,
+        description: post.excerpt,
+        type: 'article',
+        publishedTime: post.date,
+        url: `/posts/${post.slug}`,
+        images: [
+            {
+                url: post.image,
+                width: 1200,
+                height: 630,
+                alt: post.title,
+            },
+        ],
+    },
+  };
+}
+
 
 export async function generateStaticParams() {
   const posts = await getPosts();
   return posts.map((post) => ({
     slug: post.slug,
   }));
-}
-
-interface PostPageProps {
-  params: {
-    slug: string;
-  };
 }
 
 export default async function PostPage({ params }: PostPageProps) {

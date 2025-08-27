@@ -5,6 +5,15 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Music, Send } from "lucide-react";
 import Image from "next/image";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Song Request",
+    description: "Request your favorite song to be played on Radio Sakib Reborn. Let us know what you want to hear!",
+    alternates: {
+        canonical: '/song-request',
+    },
+};
 
 export default function SongRequestPage() {
   return (
