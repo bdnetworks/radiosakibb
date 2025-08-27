@@ -3,20 +3,32 @@ import Image from 'next/image';
 import { getGalleryData } from '@/lib/data';
 import { useEffect, useState } from 'react';
 
+type GalleryImage = {
+    src: string;
+    alt: string;
+    hint: string;
+}
 export default function RadioGallery() {
-    const [galleryData, setGalleryData] = useState<any>(null);
+    const [galleryData, setGalleryData] = useState<{ title: string, galleryImages: GalleryImage[] } | null>(null);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         async function loadData() {
-            const data = await getGalleryData();
-            setGalleryData(data);
+            // CSV will return an array with one object containing title
+            const rawData = await getGalleryData();
+            // Assuming the first row is the title, and the rest are images
+            const galleryImages = rawData as GalleryImage[];
+            setGalleryData({ title: "RadioSakib Galleries", galleryImages });
+            setLoading(false);
         }
         loadData();
     }, []);
 
-    if (!galleryData) {
+    if (loading) {
         return <section className="py-12">Loading Gallery...</section>
     }
+    
+    if (!galleryData) return null;
 
     const { title, galleryImages } = galleryData;
     return (

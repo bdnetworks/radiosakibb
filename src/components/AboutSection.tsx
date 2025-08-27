@@ -6,33 +6,20 @@ import Link from 'next/link';
 import { getHomePageData } from '@/lib/data';
 import { useEffect, useState } from 'react';
 
-type AboutSectionData = {
-    title: string;
-    description1: string;
-    description2: string;
-    button: {
-        text: string;
-        href: string;
-    };
-    image: {
-        src: string;
-        alt: string;
-        hint: string;
-    };
-}
-
 export default function AboutSection() {
     const [homePageData, setHomePageData] = useState<any>(null);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         async function loadData() {
             const data = await getHomePageData();
             setHomePageData(data);
+            setLoading(false);
         }
         loadData();
     }, []);
 
-    if (!homePageData) {
+    if (loading) {
         return <section className="py-12">Loading...</section>;
     }
     

@@ -14,7 +14,6 @@ import { useScrollDirection } from '@/hooks/useScrollDirection';
 import { getHeaderData } from '@/lib/data';
 import { ThemeToggleButton } from './ThemeToggleButton';
 
-// A helper to map icon names from JSON to actual components
 const iconMap: { [key: string]: React.ElementType } = {
   Home,
   Info,
@@ -28,13 +27,14 @@ export default function Header() {
   const [isStickyPlayerVisible, setIsStickyPlayerVisible] = useState(false);
   const scrollDirection = useScrollDirection();
   const [isAtTop, setIsAtTop] = useState(true);
-
   const [headerData, setHeaderData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadData() {
       const data = await getHeaderData();
       setHeaderData(data);
+      setLoading(false);
     }
     loadData();
   }, []);
@@ -55,7 +55,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [setIsHeaderPlayerVisible, isStickyPlayerVisible]);
 
-  if (!headerData) {
+  if (loading) {
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
@@ -65,7 +65,7 @@ export default function Header() {
     )
   }
 
-  const { logo, navLinks, sponsorButton } = headerData;
+  const { logo_src, logo_alt, logo_href, navLinks, sponsorButton } = headerData;
 
   return (
     <>
@@ -80,10 +80,10 @@ export default function Header() {
       >
         <div className="container mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
           {/* Logo */}
-          <Link href={logo.href} className="flex items-center gap-2" prefetch={false}>
+          <Link href={logo_href} className="flex items-center gap-2" prefetch={false}>
             <Image
-                src={logo.src}
-                alt={logo.alt}
+                src={logo_src}
+                alt={logo_alt}
                 width={120}
                 height={30}
                 className="h-auto"
@@ -128,10 +128,10 @@ export default function Header() {
               </SheetTrigger>
               <SheetContent side="left">
                 <div className="flex flex-col gap-4 p-4">
-                <Link href={logo.href} className="mb-4" prefetch={false}>
+                <Link href={logo_href} className="mb-4" prefetch={false}>
                     <Image
-                      src={logo.src}
-                      alt={logo.alt}
+                      src={logo_src}
+                      alt={logo_alt}
                       width={150}
                       height={38}
                       className="h-auto"

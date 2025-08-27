@@ -6,16 +6,18 @@ import { useEffect, useState } from "react";
 
 export default function Footer() {
   const [footerData, setFooterData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
       async function loadData() {
           const data = await getFooterData();
           setFooterData(data);
+          setLoading(false);
       }
       loadData();
   }, []);
 
-  if (!footerData) {
+  if (loading) {
       return <footer className="mt-auto border-t py-6 md:py-0"></footer>;
   }
 

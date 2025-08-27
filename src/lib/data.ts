@@ -3,73 +3,96 @@
 import type { Post } from '@/lib/types';
 import fs from 'fs';
 import path from 'path';
-import yaml from 'js-yaml';
+import Papa from 'papaparse';
 
-// Helper function to read and parse a YAML file
-function readYamlFile(filePath: string): any {
-  try {
-    const fullPath = path.join(process.cwd(), filePath);
-    // Use fs.readFileSync as this is a server-only module
-    const fileContents = fs.readFileSync(fullPath, 'utf8');
-    return yaml.load(fileContents);
-  } catch (error) {
-    console.error(`Error reading or parsing YAML file at ${filePath}:`, error);
-    return null;
-  }
+// Helper function to read and parse a CSV file
+function readCsvFile(filePath: string): Promise<any[]> {
+  const fullPath = path.join(process.cwd(), filePath);
+  const fileContents = fs.readFileSync(fullPath, 'utf8');
+  
+  return new Promise((resolve, reject) => {
+    Papa.parse(fileContents, {
+      header: true,
+      skipEmptyLines: true,
+      transform: (value, header) => {
+         // Handle arrays for tags, hosts, avatars
+        if (['tags', 'hosts', 'avatars'].includes(header as string)) {
+          return value.split(',').map(item => item.trim()).filter(Boolean);
+        }
+        return value;
+      },
+      complete: (results) => {
+        resolve(results.data);
+      },
+      error: (error: any) => {
+        reject(error);
+      }
+    });
+  });
+}
+
+// Single object data needs different handling
+async function readCsvFileAsObject(filePath: string): Promise<any> {
+    const data = await readCsvFile(filePath);
+    return data[0] || null;
 }
 
 export async function getHeaderData() {
-  return readYamlFile('src/data/header.yml');
+  const header = await readCsvFileAsObject('src/data/header.csv');
+  const navLinks = await readCsvFile('src/data/header_navLinks.csv');
+  const sponsorButton = await readCsvFileAsObject('src/data/header_sponsorButton.csv');
+  return { ...header, navLinks, sponsorButton };
 }
 
 export async function getHeroSliderData() {
-  return readYamlFile('src/data/heroSlider.yml');
+  return readCsvFile('src/data/heroSlider.csv');
 }
 
 export async function getHomePageData() {
-  return readYamlFile('src/data/homePage.yml');
+  const aboutSection = await readCsvFileAsObject('src/data/homePage_aboutSection.csv');
+  const button = await readCsvFileAsObject('src/data/homePage_button.csv');
+  const image = await readCsvFileAsObject('src/data/homePage_image.csv');
+  return { aboutSection: { ...aboutSection, button, image } };
 }
 
 export async function getScheduleData() {
-  const data: any[] = readYamlFile('src/data/schedule.yml');
-  if (!data) return [];
+  const data = await readCsvFile('src/data/schedule.csv');
   const dayOrder = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
   data.sort((a, b) => dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day));
   return data;
 }
 
 export async function getTeamData() {
-  return readYamlFile('src/data/team.yml');
+  return readCsvFile('src/data/team.csv');
 }
 
 export async function getGalleryData() {
-  return readYamlFile('src/data/gallery.yml');
+  return readCsvFile('src/data/gallery.csv');
 }
 
 export async function getRadioData() {
-  return readYamlFile('src/data/radio.yml');
+  return readCsvFileAsObject('src/data/radio.csv');
 }
 
 export async function getFooterData() {
-  return readYamlFile('src/data/footer.yml');
+  const footer = await readCsvFileAsObject('src/data/footer.csv');
+  const poweredBy = await readCsvFileAsObject('src/data/footer_poweredBy.csv');
+  return { ...footer, poweredBy };
 }
 
 export async function getPosts(): Promise<Post[]> {
-  const posts = readYamlFile('src/data/posts.yml');
-  if (!posts) return [];
+  const posts: Post[] = await readCsvFile('src/data/posts.csv');
   // Sort posts by date in descending order
-  return posts.sort((a: Post, b: Post) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | undefined> {
-  const posts: Post[] = readYamlFile('src/data/posts.yml');
-  if (!posts) return undefined;
+  const posts: Post[] = await readCsvFile('src/data/posts.csv');
   return posts.find(post => post.slug === slug);
 }
 
 export async function getTags(): Promise<string[]> {
-  const posts: Post[] = readYamlFile('src/data/posts.yml');
-  if (!posts) return [];
+  const posts: Post[] = await readCsvFile('src/data/posts.csv');
   const allTags = posts.flatMap(post => post.tags || []);
   return [...new Set(allTags)];
 }
