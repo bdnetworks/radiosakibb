@@ -8,10 +8,11 @@ import {
 } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Music, Facebook, Tag } from "lucide-react"
+import { Music, Facebook, Tag, Mic } from "lucide-react"
 import { getTags } from "@/lib/data"
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Sidebar() {
   const [tags, setTags] = useState<string[]>([]);
@@ -41,6 +42,32 @@ export default function Sidebar() {
           <Button className="w-full" asChild>
             <Link href="/song-request">Go to Request Page</Link>
           </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="p-0">
+          <Link href="#" className="block overflow-hidden rounded-t-lg group">
+              <Image 
+                src="https://picsum.photos/400/250"
+                alt="Advertisement"
+                width={400}
+                height={250}
+                className="w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                data-ai-hint="headphones audio"
+              />
+          </Link>
+        </CardHeader>
+        <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground mb-2">Advertisement</p>
+            <h4 className="font-semibold font-headline text-md">
+              <Link href="#" className="hover:text-primary">
+                Experience Pure Sound with Aura Headphones
+              </Link>
+            </h4>
+            <Button variant="outline" size="sm" className="w-full mt-4" asChild>
+              <Link href="#">Learn More</Link>
+            </Button>
         </CardContent>
       </Card>
 
