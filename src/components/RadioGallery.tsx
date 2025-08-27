@@ -11,14 +11,11 @@ type GalleryImage = {
 }
 
 const gridClasses = [
-    "col-span-2 row-span-2", // 1
-    "col-span-1 row-span-1", // 2
-    "col-span-1 row-span-2", // 3
-    "col-span-1 row-span-1", // 4
-    "col-span-2 row-span-1", // 5
-    "col-span-1 row-span-1", // 6
-    "col-span-1 row-span-1", // 7
-    "col-span-2 row-span-2", // 8
+    "sm:col-span-2 sm:row-span-2", // 1
+    "sm:col-span-1 sm:row-span-1", // 2
+    "sm:col-span-1 sm:row-span-2", // 3
+    "sm:col-span-1 sm:row-span-1", // 4
+    "sm:col-span-2 sm:row-span-1", // 5
 ];
 
 const GallerySkeleton = () => (
