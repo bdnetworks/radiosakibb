@@ -48,9 +48,9 @@ export default function AboutSection() {
     return (
         <section className="py-12 md:py-16">
             <div className="container mx-auto max-w-6xl p-4">
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-12 items-center">
                     {/* Image Section */}
-                    <div className="relative h-96 w-full rounded-lg overflow-hidden group shadow-lg">
+                    <div className="relative h-96 w-full rounded-lg overflow-hidden group shadow-lg col-span-2 lg:col-span-1">
                         <Image 
                             src={aboutSection.image.src}
                             alt={aboutSection.image.alt}
@@ -62,12 +62,18 @@ export default function AboutSection() {
                     </div>
 
                     {/* Content Section */}
-                    <div>
+                    <div className="col-span-2 sm:col-span-1">
                         <h2 className="text-3xl font-headline font-bold text-primary mb-4">{aboutSection.title}</h2>
                         <p className="text-muted-foreground mb-6">
                             {aboutSection.description1}
                         </p>
+                        <Button asChild size="lg" className="mt-8">
+                            <Link href={aboutSection.button.href}>{aboutSection.button.text}</Link>
+                        </Button>
+                    </div>
 
+                    {/* Features Section */}
+                    <div className="col-span-2 sm:col-span-1">
                         <div className="space-y-4">
                             {features.map((feature, index) => (
                                 <div key={index} className="flex items-start gap-4">
@@ -81,10 +87,6 @@ export default function AboutSection() {
                                 </div>
                             ))}
                         </div>
-                        
-                        <Button asChild size="lg" className="mt-8">
-                            <Link href={aboutSection.button.href}>{aboutSection.button.text}</Link>
-                        </Button>
                     </div>
                 </div>
             </div>
