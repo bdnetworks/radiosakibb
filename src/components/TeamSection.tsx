@@ -12,7 +12,7 @@ import Image from 'next/image';
 import { Skeleton } from './ui/skeleton';
 
 const TeamSectionSkeleton = () => (
-    <section className="py-12">
+    <section className="py-6">
         <div className="text-center mb-8">
             <Skeleton className="h-8 w-72 mx-auto" />
             <Skeleton className="inline-block w-20 h-1 mt-2 rounded-full" />
@@ -39,7 +39,7 @@ export default function TeamSection({ teamMembers }: { teamMembers: any[] }) {
     }
 
     return (
-        <section className="py-12">
+        <section className="py-6">
             <div className="text-center mb-8">
                 <h2 className="text-3xl font-headline font-bold text-primary">Introduce Our Team</h2>
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>

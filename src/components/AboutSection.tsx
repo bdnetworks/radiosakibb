@@ -35,7 +35,7 @@ function MusicWave({ index }: { index: number }) {
 export default function AboutSection({ homePageData }: { homePageData: any }) {
     if (!homePageData) {
         return (
-            <section className="py-8 md:py-12">
+            <section className="py-4 md:py-6">
                 <div className="container mx-auto max-w-6xl p-4">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                         <Skeleton className="relative h-80 w-full rounded-lg lg:col-span-1" />
@@ -67,7 +67,7 @@ export default function AboutSection({ homePageData }: { homePageData: any }) {
     const { aboutSection } = homePageData;
 
     return (
-        <section className="py-8 md:py-12">
+        <section className="py-4 md:py-6">
             <div className="container mx-auto max-w-6xl p-4">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                     {/* Image Section - remains single column on mobile, first column on desktop */}

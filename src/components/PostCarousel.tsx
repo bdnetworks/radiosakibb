@@ -15,7 +15,7 @@ import Autoplay from 'embla-carousel-autoplay';
 export default function PostCarousel({ posts }: { posts: Post[] }) {
   if (!posts || posts.length === 0) {
     return (
-        <section className="py-12">
+        <section className="py-6">
             <div className="text-center mb-8">
                 <Skeleton className="h-8 w-56 mx-auto" />
             </div>
@@ -41,7 +41,7 @@ export default function PostCarousel({ posts }: { posts: Post[] }) {
   }
 
   return (
-    <section className="py-12">
+    <section className="py-6">
       <h2 className="text-3xl font-headline font-bold text-primary mb-8 text-center">
         Recent Posts
       </h2>
