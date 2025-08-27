@@ -48,9 +48,10 @@ export default function HeroSlider() {
                     src={slide.image}
                     alt={slide.titleLine1}
                     fill
-                    className="object-cover brightness-50"
+                    className="object-cover"
                     data-ai-hint={slide.hint}
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-4">
                     <div className={cn("transform transition-all duration-1000 ease-out", {"opacity-0 translate-y-10": index !== selectedIndex, "opacity-100 translate-y-0": index === selectedIndex})}>
                         <h1 className="text-4xl md:text-6xl font-headline font-bold text-shadow-lg uppercase animate-fade-in-down">
