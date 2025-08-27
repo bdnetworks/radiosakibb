@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, UserCircle, Tag } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
-import { PortableText } from '@portabletext/react';
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -20,13 +19,6 @@ interface PostPageProps {
     slug: string;
   };
 }
-
-const portableTextComponents = {
-  types: {
-    image: ({value}: {value: any}) => <Image src={value.asset.url} alt={value.alt || 'Post image'} width={800} height={600} className="rounded-md" />
-  },
-}
-
 
 export default async function PostPage({ params }: PostPageProps) {
   const post = await getPostBySlug(params.slug);
@@ -66,9 +58,10 @@ export default async function PostPage({ params }: PostPageProps) {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="prose max-w-none dark:prose-invert">
-                <PortableText value={post.content} components={portableTextComponents}/>
-              </div>
+              <div 
+                className="prose max-w-none dark:prose-invert"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
               
               {post.tags && post.tags.length > 0 && (
                  <div className="mt-8 border-t pt-4">
