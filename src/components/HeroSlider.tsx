@@ -48,7 +48,7 @@ export default function HeroSlider() {
                     className={cn(
                         'object-cover transition-opacity duration-1000 ease-in-out',
                         { 
-                            'opacity-100 animate-zoom-fade-in': index === selectedIndex,
+                            'opacity-100 animate-zoom-in': index === selectedIndex,
                             'opacity-0': index !== selectedIndex 
                         }
                     )}
