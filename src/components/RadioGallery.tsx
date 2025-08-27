@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { getGalleryData } from '@/lib/data';
 import { useEffect, useState } from 'react';
 import { Skeleton } from './ui/skeleton';
+import { cn } from '@/lib/utils';
 
 type GalleryImage = {
     src: string;
@@ -16,10 +17,12 @@ const GallerySkeleton = () => (
             <Skeleton className="h-8 w-64 mx-auto" />
             <Skeleton className="inline-block w-20 h-1 mt-2 rounded-full" />
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4">
-            {Array(6).fill(0).map((_, index) => (
-                <Skeleton key={index} className="rounded-lg aspect-square" />
-            ))}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
+            <Skeleton className="rounded-lg aspect-square md:col-span-2 md:row-span-2" />
+            <Skeleton className="rounded-lg aspect-square" />
+            <Skeleton className="rounded-lg aspect-square" />
+            <Skeleton className="rounded-lg aspect-square" />
+            <Skeleton className="rounded-lg aspect-square" />
         </div>
     </section>
 );
@@ -34,7 +37,7 @@ export default function RadioGallery() {
             const rawData = await getGalleryData();
             // Assuming the title is static for now as it's not in the CSV
             const title = "RadioSakib Galleries";
-            setGalleryData({ title, galleryImages: rawData });
+            setGalleryData({ title, galleryImages: rawData.slice(0, 6) }); // Ensure we only use 6 images
             setLoading(false);
         }
         loadData();
@@ -48,6 +51,15 @@ export default function RadioGallery() {
 
     const { title, galleryImages } = galleryData;
     
+    const imageClasses = [
+        "md:col-span-2 md:row-span-2", // Large
+        "md:col-span-1 md:row-span-1", // Small
+        "md:col-span-1 md:row-span-1", // Small
+        "md:col-span-1 md:row-span-1", // Small
+        "md:col-span-1 md:row-span-1", // Small
+        "md:col-span-2 md:row-span-1", // Medium Wide
+    ];
+    
     return (
         <section className="py-12">
             <div className="text-center mb-8">
@@ -55,10 +67,10 @@ export default function RadioGallery() {
                 <div className="inline-block w-20 h-1 bg-primary mt-2 rounded-full"></div>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[200px] gap-2 sm:gap-4">
                 {galleryImages.map((image: any, index: number) => {
                     return (
-                        <div key={index} className="relative aspect-square rounded-lg overflow-hidden group">
+                        <div key={index} className={cn("relative aspect-w-1 aspect-h-1 rounded-lg overflow-hidden group", imageClasses[index % 6])}>
                             <Image 
                                 src={image.src}
                                 alt={image.alt}
