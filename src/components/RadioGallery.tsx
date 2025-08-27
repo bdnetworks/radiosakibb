@@ -71,33 +71,15 @@ export default function RadioGallery() {
                         "md:col-span-2 md:row-span-2", // Image 1
                         "md:col-span-1 md:row-span-1", // Image 2
                         "md:col-span-1 md:row-span-1", // Image 3
-                        "md:col-span-1 md:row-span-1", // Image 4
+                        "md:col-span-1 md:row-span-2", // Image 4 (tall)
                         "md:col-span-1 md:row-span-1", // Image 5
-                        "md:col-span-2 md:row-span-1", // Image 6 - this might be the issue
-                    ];
-                     const fiveImageMap = [
-                        "md:col-span-2 md:row-span-2",
-                        "md:col-span-1 md:row-span-1",
-                        "md:col-span-1 md:row-span-1",
-                        "md:col-span-2 md:row-span-1",
-                        "md:col-span-1 md:row-span-2",
-                     ]
-                     const sixImageMap = [
-                        "md:col-span-2 md:row-span-2",
-                        "md:col-span-1 md:row-span-1",
-                        "md:col-span-1 md:row-span-1",
-                        "md:col-span-1 md:row-span-1",
-                        "md:col-span-1 md:row-span-1",
-                        "md:col-span-2 md:row-span-1",
+                        "md:col-span-1 md:row-span-1", // Image 6
                      ];
-
-                    const finalMap = galleryImages.length === 5 ? fiveImageMap : sixImageMap;
-
 
                     return (
                         <div key={index} className={cn(
                             "relative rounded-lg overflow-hidden group aspect-square md:aspect-auto", 
-                            finalMap[index % finalMap.length]
+                            classMap[index % classMap.length]
                         )}>
                             <Image 
                                 src={image.src}
@@ -115,4 +97,3 @@ export default function RadioGallery() {
         </section>
     )
 }
-

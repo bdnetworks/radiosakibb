@@ -1,4 +1,4 @@
 order,image,hint,titleLine1,titleLine2,description,buttonText,buttonLink
-1,https://picsum.photos/1920/1080?random=1,radio broadcast,"Welcome to","Radio Sakib Reborn","Your favorite online radio station, reimagined for the modern era. The best music, 24/7.",Listen Live,/
-2,https://picsum.photos/1920/1080?random=2,music festival,"Your Daily Dose","Of Awesome Music","From classic hits to the latest chart-toppers, we have something for everyone. Tune in now!",Our Shows,/schedule
-3,https://picsum.photos/1920/1080?random=3,podcast microphone,"Connect With","Your Community","Join our community of music lovers from around the world. Request songs, dedicate them, and be part of the family.",Request a Song,/song-request
+1,https://picsum.photos/1200/800,live music concert,Welcome to,"Radio Bushra","The heart of music, connecting souls with melodies. Tune in to experience the ultimate sound wave.",Explore Shows,/schedule
+2,https://picsum.photos/1200/800,vintage radio,Your Daily Dose,"of Entertainment","From morning shows to late-night talks, we are here to entertain you 24/7. Never miss a beat.",View Schedule,/schedule
+3,https://picsum.photos/1200/800,audio spectrum,Discover New,"Artists & Music","We feature emerging artists and play the freshest tracks. Your next favorite song is just a click away.",Listen Live,/

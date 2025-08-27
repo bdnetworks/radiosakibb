@@ -1,5 +1,7 @@
 order,name,role,image,hint
-1,Sakibuzzaman,Radio Jockey,https://picsum.photos/400/400?random=t1,"male host"
-2,Tahmina Bonny,Radio Jockey,https://picsum.photos/400/400?random=t2,"female host"
-3,DJ Shuvo,Music Producer,https://picsum.photos/400/400?random=t3,"male producer"
-4,RJ Tithi,Content Creator,https://picsum.photos/400/400?random=t4,"female creator"
+1,John Doe,Station Manager,https://picsum.photos/400/400,professional headshot
+2,Jane Smith,Music Director,https://picsum.photos/400/400,woman with headphones
+3,Mike Johnson,Lead RJ,https://picsum.photos/400/400,man at microphone
+4,Emily White,Content Producer,https://picsum.photos/400/400,woman writing notes
+5,Chris Green,Sound Engineer,https://picsum.photos/400/400,man at mixing board
+6,Sarah Brown,Marketing Head,https://picsum.photos/400/400,woman with laptop
