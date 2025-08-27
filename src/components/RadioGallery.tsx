@@ -35,9 +35,7 @@ export default function RadioGallery() {
     useEffect(() => {
         async function loadData() {
             const data = await getGalleryData();
-            // Assuming the title is static as it's not in the CSV
-            const title = "RadioSakib Galleries";
-            setGalleryData({ title, galleryImages: data });
+            setGalleryData({ title: "Radio Bushra Galleries", galleryImages: data });
             setLoading(false);
         }
         loadData();
@@ -52,12 +50,12 @@ export default function RadioGallery() {
     const { title, galleryImages } = galleryData;
     
     const imageClasses = [
-        "md:col-span-2 md:row-span-2", // Image 1 (Large)
-        "",                           // Image 2
-        "md:row-span-2",              // Image 3 (Tall)
-        "",                           // Image 4
-        "",                           // Image 5
-        "",                           // Image 6 - not used in this 5-image layout
+        "md:col-span-2 md:row-span-2",
+        "md:col-span-1 md:row-span-1",
+        "md:col-span-1 md:row-span-1",
+        "md:col-span-1 md:row-span-1",
+        "md:col-span-1 md:row-span-1",
+        "md:col-span-2 md:row-span-1",
     ];
     
     return (
@@ -68,11 +66,38 @@ export default function RadioGallery() {
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 md:auto-rows-[200px] gap-4">
-                {galleryImages.slice(0, 5).map((image: any, index: number) => {
+                {galleryImages.slice(0, 6).map((image: any, index: number) => {
+                    const classMap = [
+                        "md:col-span-2 md:row-span-2", // Image 1
+                        "md:col-span-1 md:row-span-1", // Image 2
+                        "md:col-span-1 md:row-span-1", // Image 3
+                        "md:col-span-1 md:row-span-1", // Image 4
+                        "md:col-span-1 md:row-span-1", // Image 5
+                        "md:col-span-2 md:row-span-1", // Image 6 - this might be the issue
+                    ];
+                     const fiveImageMap = [
+                        "md:col-span-2 md:row-span-2",
+                        "md:col-span-1 md:row-span-1",
+                        "md:col-span-1 md:row-span-1",
+                        "md:col-span-2 md:row-span-1",
+                        "md:col-span-1 md:row-span-2",
+                     ]
+                     const sixImageMap = [
+                        "md:col-span-2 md:row-span-2",
+                        "md:col-span-1 md:row-span-1",
+                        "md:col-span-1 md:row-span-1",
+                        "md:col-span-1 md:row-span-1",
+                        "md:col-span-1 md:row-span-1",
+                        "md:col-span-2 md:row-span-1",
+                     ];
+
+                    const finalMap = galleryImages.length === 5 ? fiveImageMap : sixImageMap;
+
+
                     return (
                         <div key={index} className={cn(
                             "relative rounded-lg overflow-hidden group aspect-square md:aspect-auto", 
-                            imageClasses[index]
+                            finalMap[index % finalMap.length]
                         )}>
                             <Image 
                                 src={image.src}
@@ -80,7 +105,7 @@ export default function RadioGallery() {
                                 fill
                                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                                 data-ai-hint={image.hint}
-                                sizes="(max-width: 768px) 50vw, 25vw"
+                                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
                             />
                             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors"></div>
                         </div>
@@ -90,3 +115,4 @@ export default function RadioGallery() {
         </section>
     )
 }
+

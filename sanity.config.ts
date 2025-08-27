@@ -5,7 +5,7 @@ import {schemaTypes} from './schemas'
 
 export default defineConfig({
   name: 'default',
-  title: 'Radio Sakib Reborn Studio',
+  title: 'Radio Bushra Studio',
 
   projectId: 'vgiunner',
   dataset: 'production',
