@@ -95,10 +95,29 @@ export default {
             height: '0',
           },
         },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'fade-in-down': {
+            '0%': { opacity: '0', transform: 'translateY(-20px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in-up': {
+            '0%': { opacity: '0', transform: 'translateY(20px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'fade-in': 'fade-in 0.6s ease-in-out',
+        'fade-in-down': 'fade-in-down 0.8s ease-out',
+        'fade-in-up': 'fade-in-up 0.8s ease-out',
+      },
+      animationDelay: {
+        '300': '300ms',
+        '600': '600ms',
       },
       textShadow: {
         DEFAULT: '0 2px 4px rgba(0,0,0,0.5)',
@@ -115,6 +134,12 @@ export default {
         },
         '.text-shadow-lg': {
           textShadow: theme('textShadow.lg'),
+        },
+        '.animation-delay-300': {
+            animationDelay: theme('animationDelay.300'),
+        },
+        '.animation-delay-600': {
+            animationDelay: theme('animationDelay.600'),
         },
       }
       addUtilities(newUtilities, ['responsive', 'hover'])
