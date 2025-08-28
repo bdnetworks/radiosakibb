@@ -2,7 +2,8 @@
 
 import { suggestTags } from '@/ai/flows/suggest-tags';
 import { z } from 'zod';
-import { sleep } from 'genkit/utils';
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Schema for Tag Suggestion
 const SuggestTagsActionSchema = z.object({
