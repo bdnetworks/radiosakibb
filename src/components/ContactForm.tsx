@@ -8,7 +8,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
-import { Mail, LoaderCircle, PartyPopper } from 'lucide-react';
+import { Mail, LoaderCircle, PartyPopper, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 
 const initialState = {
@@ -83,7 +83,7 @@ export default function ContactForm() {
       <div className="flex flex-col sm:flex-row gap-4 pt-4">
         <SubmitButton />
         <Button variant="outline" className="w-full" asChild>
-          <Link href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer">
+          <Link href="https://wa.me/8801234567890" target="_blank" rel="noopener noreferrer">
             <MessageCircle className="mr-2 h-4 w-4" />
             Chat on WhatsApp
           </Link>

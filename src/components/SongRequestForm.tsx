@@ -8,7 +8,8 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
-import { Send, LoaderCircle, PartyPopper } from 'lucide-react';
+import { Send, LoaderCircle, PartyPopper, MessageCircle } from 'lucide-react';
+import Link from 'next/link';
 
 const initialState = {
   message: '',
@@ -79,7 +80,15 @@ export default function SongRequestForm() {
         <Label htmlFor="message">Dedication / Message (Optional)</Label>
         <Textarea id="message" name="message" placeholder="Your message here..." rows={5} />
       </div>
-      <SubmitButton />
+      <div className="flex flex-col sm:flex-row gap-4 pt-2">
+        <SubmitButton />
+        <Button variant="outline" className="w-full" asChild>
+            <Link href="https://wa.me/8801234567890" target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 h-4 w-4" />
+                Request on WhatsApp
+            </Link>
+        </Button>
+      </div>
     </form>
   );
 }
