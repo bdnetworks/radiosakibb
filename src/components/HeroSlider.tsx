@@ -53,8 +53,8 @@ export default function HeroSlider({ slides }: { slides: any[] }) {
                     fill
                     priority={index === 0}
                     className={cn(
-                        'object-cover transition-opacity duration-1000',
-                         index === selectedIndex ? 'opacity-100 animate-zoom-in-out' : 'opacity-0'
+                        'object-cover',
+                         index === selectedIndex ? 'animate-ken-burns' : 'opacity-0'
                     )}
                     data-ai-hint={slide.hint}
                     sizes="100vw"
