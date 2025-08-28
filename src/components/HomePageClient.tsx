@@ -16,7 +16,7 @@ const AboutSectionSkeleton = () => (
                         <Skeleton className="h-5 w-5/6" />
                         <Skeleton className="h-12 w-32 mt-4" />
                     </div>
-                    <div className="md:col-span-1 space-y-6">
+                    <div className="md-col-span-1 space-y-6">
                         {Array(3).fill(0).map((_, index) => (
                              <div key={index} className="flex items-start gap-4">
                                 <Skeleton className="h-10 w-10 rounded-full" />
