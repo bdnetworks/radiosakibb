@@ -46,17 +46,4 @@
   .animate-dance .wave-bar {
     animation: dance 1.5s ease-in-out infinite;
   }
-
-  @keyframes pulse-music {
-    0%, 100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.15);
-    }
-  }
-
-  .animate-pulse-music {
-    animation: pulse-music 2s infinite ease-in-out;
-  }
 }

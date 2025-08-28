@@ -96,3 +96,11 @@ export async function getTags(): Promise<string[]> {
   const allTags = posts.flatMap(post => post.tags || []);
   return [...new Set(allTags)];
 }
+
+export async function getSidebarSongRequest() {
+    return readCsvFileAsObject('src/data/sidebar_songRequest.csv');
+}
+
+export async function getSidebarAdvertisement() {
+    return readCsvFileAsObject('src/data/sidebar_advertisement.csv');
+}

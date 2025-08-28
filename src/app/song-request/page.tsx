@@ -1,11 +1,8 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Music, Send } from "lucide-react";
+import { Music } from "lucide-react";
 import Image from "next/image";
 import type { Metadata } from "next";
+import SongRequestForm from "@/components/SongRequestForm";
 
 export const metadata: Metadata = {
     title: "Song Request",
@@ -46,28 +43,7 @@ export default function SongRequestPage() {
             </div>
             <div>
                 <h3 className="text-2xl font-semibold mb-4 font-headline text-primary">Your Request Details</h3>
-                <form className="space-y-4">
-                    <div className="space-y-2">
-                        <Label htmlFor="name">Your Name</Label>
-                        <Input id="name" placeholder="Your Name" />
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="song">Song Title</Label>
-                        <Input id="song" placeholder="e.g., Bohemian Rhapsody" />
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="artist">Artist Name</Label>
-                        <Input id="artist" placeholder="e.g., Queen" />
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="message">Dedication / Message (Optional)</Label>
-                        <Textarea id="message" placeholder="Your message here..." rows={5} />
-                    </div>
-                    <Button type="submit" className="w-full">
-                        <Send className="mr-2 h-4 w-4" />
-                        Send Request
-                    </Button>
-                </form>
+                <SongRequestForm />
             </div>
           </div>
         </CardContent>
