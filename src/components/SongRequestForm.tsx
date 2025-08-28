@@ -62,15 +62,15 @@ export default function SongRequestForm() {
         <Textarea id="message" name="message" placeholder="Your message here..." rows={5} />
       </div>
       <div className="flex flex-col sm:flex-row gap-4 pt-2">
-        <Button type="submit" className="w-full">
-            <Send className="mr-2 h-4 w-4" />
-            Send Request
-        </Button>
-        <Button variant="outline" className="w-full" asChild>
-            <Link href="https://wa.me/8801234567890" target="_blank" rel="noopener noreferrer">
+         <Button className="w-full" asChild>
+            <Link href="https://wa.me/8801711466850" target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="mr-2 h-4 w-4" />
                 Request on WhatsApp
             </Link>
+        </Button>
+        <Button type="submit" variant="outline" className="w-full">
+            <Send className="mr-2 h-4 w-4" />
+            Send Request via Email
         </Button>
       </div>
     </form>
