@@ -53,20 +53,22 @@ export default function StickyAudioPlayer({ isVisible }: { isVisible: boolean })
               className="h-12 w-12 rounded-full bg-primary text-primary-foreground relative"
               aria-label={isPlaying ? 'Pause' : 'Play'}
             >
-              <div className={cn("absolute inset-0 flex items-center justify-center", isPlaying ? "opacity-100" : "opacity-0")}>
-                <div className={cn("absolute h-11 w-11 animate-dance")}>
-                  {Array.from({ length: 20 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="wave-bar absolute left-1/2 top-0 h-1/2 w-0.5 origin-bottom bg-primary-foreground/80"
-                      style={{
-                        transform: `translateX(-50%) rotate(${i * 18}deg)`,
-                        animationDelay: `${i * 0.05}s`,
-                      }}
-                    />
-                  ))}
+              {isPlaying && (
+                <div className={cn("absolute inset-0 flex items-center justify-center")}>
+                    <div className={cn("absolute h-11 w-11 animate-dance")}>
+                    {Array.from({ length: 20 }).map((_, i) => (
+                        <div
+                        key={i}
+                        className="wave-bar absolute left-1/2 top-0 h-1/2 w-0.5 origin-bottom bg-primary-foreground/80"
+                        style={{
+                            transform: `translateX(-50%) rotate(${i * 18}deg)`,
+                            animationDelay: `${i * 0.05}s`,
+                        }}
+                        />
+                    ))}
+                    </div>
                 </div>
-              </div>
+              )}
               {isPlaying ? (
                 <Pause className="h-6 w-6" />
               ) : (
