@@ -1,69 +1,50 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { handleSongRequest } from '@/app/actions';
-import { useEffect, useRef } from 'react';
+import { useRef, FormEvent } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
-import { Send, LoaderCircle, PartyPopper, MessageCircle } from 'lucide-react';
+import { Send, PartyPopper, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 
-const initialState = {
-  message: '',
-  error: '',
-};
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" className="w-full" disabled={pending}>
-      {pending ? (
-        <>
-          <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-          Submitting...
-        </>
-      ) : (
-        <>
-          <Send className="mr-2 h-4 w-4" />
-          Send Request
-        </>
-      )}
-    </Button>
-  );
-}
-
 export default function SongRequestForm() {
-  const [state, formAction] = useFormState(handleSongRequest, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
+  const emailTo = "saakib.com@gmail.com";
 
-  useEffect(() => {
-    if (state.message) {
-      toast({
-        title: 'Success!',
-        description: state.message,
-        action: (
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = formData.get('name') as string;
+    const song = formData.get('song') as string;
+    const artist = formData.get('artist') as string;
+    const message = formData.get('message') as string;
+
+    const mailtoLink = `mailto:${emailTo}?subject=${encodeURIComponent(
+      `Song Request: ${song} by ${artist}`
+    )}&body=${encodeURIComponent(
+      `Name: ${name}\n\nSong: ${song}\nArtist: ${artist}\n\nDedication / Message:\n${message}`
+    )}`;
+
+    window.location.href = mailtoLink;
+
+    toast({
+      title: 'Success!',
+      description: 'Your email client has been opened to send the song request.',
+       action: (
           <div className="p-2 rounded-full bg-background">
             <PartyPopper className="h-5 w-5 text-primary" />
           </div>
         )
-      });
-      formRef.current?.reset();
-    }
-    if (state.error) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: state.error,
-      });
-    }
-  }, [state, toast]);
+    });
+    formRef.current?.reset();
+  };
+
 
   return (
-    <form ref={formRef} action={formAction} className="space-y-4">
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="name">Your Name</Label>
         <Input id="name" name="name" placeholder="Your Name" required/>
@@ -81,7 +62,10 @@ export default function SongRequestForm() {
         <Textarea id="message" name="message" placeholder="Your message here..." rows={5} />
       </div>
       <div className="flex flex-col sm:flex-row gap-4 pt-2">
-        <SubmitButton />
+        <Button type="submit" className="w-full">
+            <Send className="mr-2 h-4 w-4" />
+            Send Request
+        </Button>
         <Button variant="outline" className="w-full" asChild>
             <Link href="https://wa.me/8801234567890" target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="mr-2 h-4 w-4" />
