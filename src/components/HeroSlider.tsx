@@ -1,10 +1,10 @@
 'use client';
-import React from 'react';
+import React, { useCallback } from 'react';
 import useEmblaCarousel, { EmblaOptionsType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import Image from 'next/image';
 import { Button } from './ui/button';
-import { Eye } from 'lucide-react';
+import { Eye, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { DotButton, useDotButton } from './ui/dot-button';
@@ -14,10 +14,19 @@ const OPTIONS: EmblaOptionsType = { loop: true };
 
 export default function HeroSlider({ slides }: { slides: any[] }) {
   const [emblaRef, emblaApi] = useEmblaCarousel(OPTIONS, [
-    Autoplay({ delay: 5000, stopOnInteraction: false }),
+    Autoplay({ delay: 5000, stopOnInteraction: true }),
   ]);
   
   const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(emblaApi);
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev()
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext()
+  }, [emblaApi]);
+
 
   if (!slides || slides.length === 0) {
     return (
@@ -39,7 +48,7 @@ export default function HeroSlider({ slides }: { slides: any[] }) {
   }
 
   return (
-    <section className="w-full relative overflow-hidden" ref={emblaRef}>
+    <section className="w-full relative overflow-hidden group/slider" ref={emblaRef}>
         <div className="flex">
             {slides.map((slide, index) => (
             <div 
@@ -54,7 +63,7 @@ export default function HeroSlider({ slides }: { slides: any[] }) {
                     priority={index === 0}
                     className={cn(
                         'object-cover',
-                         index === selectedIndex ? 'animate-ken-burns' : 'opacity-0'
+                         index === selectedIndex ? 'animate-ken-burns' : ''
                     )}
                     data-ai-hint={slide.hint}
                     sizes="100vw"
@@ -93,6 +102,20 @@ export default function HeroSlider({ slides }: { slides: any[] }) {
                 />
             ))}
         </div>
+        <Button 
+            className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full h-12 w-12 p-0 bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 text-white opacity-0 group-hover/slider:opacity-100 transition-opacity duration-300"
+            onClick={scrollPrev}
+            variant="outline"
+        >
+            <ChevronLeft className="h-6 w-6" />
+        </Button>
+        <Button
+            className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full h-12 w-12 p-0 bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 text-white opacity-0 group-hover/slider:opacity-100 transition-opacity duration-300"
+            onClick={scrollNext}
+            variant="outline"
+        >
+            <ChevronRight className="h-6 w-6" />
+        </Button>
     </section>
   );
 }
