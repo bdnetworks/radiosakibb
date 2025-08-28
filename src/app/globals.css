@@ -36,14 +36,3 @@
   }
 }
 
-@layer utilities {
-  @keyframes dance {
-    0%, 100% { transform: scaleY(0.2); }
-    25% { transform: scaleY(0.8); }
-    50% { transform: scaleY(0.4); }
-    75% { transform: scaleY(1.0); }
-  }
-  .animate-dance .wave-bar {
-    animation: dance 1.5s ease-in-out infinite;
-  }
-}
