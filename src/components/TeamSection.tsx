@@ -32,7 +32,7 @@ export default function TeamSection({ teamMembers }: { teamMembers: any[] }) {
             >
                 <CarouselContent className="-ml-4">
                     {teamMembers.map((member, index) => (
-                        <CarouselItem key={index} className="basis-[45%] sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-4">
+                        <CarouselItem key={index} className="basis-1/2 md:basis-1/3 lg:basis-1/4 pl-4">
                              <div className="p-1 text-center group">
                                 <div className="relative mx-auto h-48 w-48 sm:h-60 sm:w-60 mb-4 overflow-hidden rounded-lg border-4 border-primary/10 transition-colors group-hover:border-primary/30">
                                     <Image 
@@ -41,7 +41,7 @@ export default function TeamSection({ teamMembers }: { teamMembers: any[] }) {
                                         fill
                                         className="object-cover transition-transform duration-500 group-hover:scale-110"
                                         data-ai-hint={member.hint}
-                                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                                     />
                                 </div>
                                 <p className="font-bold text-lg">{member.name}</p>

@@ -55,7 +55,7 @@ export default function HeroSlider({ slides }: { slides: any[] }) {
                 key={index}
                 className="min-w-0 flex-[0_0_100%] relative"
             >
-                <div className="relative h-[70vh] sm:h-[80vh] min-h-[500px] md:h-[70vh] overflow-hidden">
+                <div className="relative h-[70vh] min-h-[500px] md:h-[70vh] overflow-hidden">
                 <Image
                     src={slide.image}
                     alt={slide.titleLine1}
