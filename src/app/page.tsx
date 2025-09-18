@@ -16,7 +16,7 @@ export default async function Home() {
   return (
     <>
       <HeroSlider slides={heroSliderData} />
-      <div className="container mx-auto max-w-6xl p-4 space-y-0">
+      <div className="container mx-auto max-w-6xl p-4 space-y-12 md:space-y-16">
         <HomePageClient
             homePageData={homePageData}
             scheduleData={scheduleData}
