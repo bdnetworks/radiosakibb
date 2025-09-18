@@ -54,7 +54,7 @@ export default function AboutSection({ homePageData }: { homePageData: any }) {
                     {/* Text and Features Section - This will be a nested grid */}
                     <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
                         {/* Content Section - first column in nested grid on md+, full width on mobile */}
-                        <div className="md:col-span-1">
+                        <div className="md:col-span-1 text-center md:text-left">
                             <h2 className="text-3xl font-headline font-bold text-primary mb-4">{aboutSection.title}</h2>
                             <p className="text-muted-foreground mb-6">
                                 {aboutSection.description1}
@@ -68,9 +68,9 @@ export default function AboutSection({ homePageData }: { homePageData: any }) {
                         <div className="md:col-span-1">
                             <div className="space-y-6">
                                 {features.map((feature, index) => (
-                                    <div key={index} className="flex items-start gap-4">
+                                    <div key={index} className="flex items-start gap-4 justify-center md:justify-start">
                                         <MusicWave index={index} />
-                                        <div>
+                                        <div className='text-left'>
                                             <h4 className="font-semibold text-lg">{feature.title}</h4>
                                             <p className="text-muted-foreground text-sm">{feature.description}</p>
                                         </div>
