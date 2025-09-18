@@ -30,9 +30,9 @@ export default function TeamSection({ teamMembers }: { teamMembers: any[] }) {
                   ]}
                 className="w-full"
             >
-                <CarouselContent className="-ml-2">
+                <CarouselContent className="-ml-4">
                     {teamMembers.map((member, index) => (
-                        <CarouselItem key={index} className="basis-1/2 md:basis-1/3 lg:basis-1/4 pl-2">
+                        <CarouselItem key={index} className="basis-[45%] sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-4">
                              <div className="p-1 text-center group">
                                 <div className="relative mx-auto h-48 w-48 sm:h-60 sm:w-60 mb-4 overflow-hidden rounded-lg border-4 border-primary/10 transition-colors group-hover:border-primary/30">
                                     <Image 
