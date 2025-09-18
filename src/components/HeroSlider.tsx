@@ -31,7 +31,7 @@ export default function HeroSlider({ slides }: { slides: any[] }) {
   if (!slides || slides.length === 0) {
     return (
         <section className="w-full relative">
-            <div className="relative h-[60vh] min-h-[450px] md:h-[70vh] overflow-hidden">
+            <div className="relative h-[50vh] min-h-[400px] md:h-[70vh] overflow-hidden">
                 <Skeleton className="h-full w-full" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-4">
@@ -55,7 +55,7 @@ export default function HeroSlider({ slides }: { slides: any[] }) {
                 key={index}
                 className="min-w-0 flex-[0_0_100%] relative"
             >
-                <div className="relative h-[60vh] min-h-[450px] md:h-[70vh] overflow-hidden">
+                <div className="relative h-[50vh] min-h-[400px] md:h-[70vh] overflow-hidden">
                 <Image
                     src={slide.image}
                     alt={slide.titleLine1}
