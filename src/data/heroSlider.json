@@ -1,0 +1,29 @@
+[
+  {
+    "titleLine1": "Radio Bushra",
+    "titleLine2": "Tune Into The Vibe",
+    "description": "Your favorite online radio station, now with a fresh new look and feel. We are live 24/7.",
+    "buttonText": "Listen Now",
+    "buttonLink": "#",
+    "image": "https://picsum.photos/seed/1/1920/1080",
+    "hint": "radio antenna sunset"
+  },
+  {
+    "titleLine1": "Non-Stop",
+    "titleLine2": "Music & Entertainment",
+    "description": "From classic hits to the latest chartbusters, we have something for everyone. Tune in for shows, music, and more.",
+    "buttonText": "View Schedule",
+    "buttonLink": "#schedule",
+    "image": "https://picsum.photos/seed/2/1920/1080",
+    "hint": "music festival crowd"
+  },
+  {
+    "titleLine1": "Request Your",
+    "titleLine2": "Favorite Songs",
+    "description": "Have a song you want to hear? Send us a request and we'll play it for you on air.",
+    "buttonText": "Request Now",
+    "buttonLink": "/song-request",
+    "image": "https://picsum.photos/seed/3/1920/1080",
+    "hint": "dj mixing deck"
+  }
+]

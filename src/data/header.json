@@ -1,0 +1,36 @@
+{
+  "logo_src": "/logo-light.png",
+  "logo_alt": "Radio Bushra",
+  "logo_href": "/",
+  "navLinks": [
+    {
+      "name": "Home",
+      "href": "/",
+      "icon": "Home"
+    },
+    {
+      "name": "About",
+      "href": "/about",
+      "icon": "Info"
+    },
+    {
+      "name": "Song Request",
+      "href": "/song-request",
+      "icon": "BookUser"
+    },
+    {
+      "name": "Blog",
+      "href": "/posts",
+      "icon": "Rss"
+    },
+    {
+      "name": "Contact",
+      "href": "/contact",
+      "icon": "Phone"
+    }
+  ],
+  "sponsorButton": {
+    "text": "Sponsor Us",
+    "href": "/contact"
+  }
+}

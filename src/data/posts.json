@@ -1,0 +1,35 @@
+[
+    {
+        "slug": "welcome-to-the-new-radio-bushra",
+        "title": "Welcome to the New Radio Bushra!",
+        "image": "https://picsum.photos/seed/post1/800/400",
+        "imageHint": "radio microphone modern",
+        "excerpt": "We're thrilled to launch our new website and platform. Discover the new features and what's next for your favorite station.",
+        "content": "<p>This is a monumental day for all of us at Radio Bushra. After months of hard work, we are ecstatic to unveil our brand-new website and streaming platform. Our goal was to create a more immersive, user-friendly, and visually appealing experience for our beloved listeners.</p><h3>What's New?</h3><ul><li><strong>Modern Design:</strong> A clean, dark-themed interface that's easy on the eyes.</li><li><strong>High-Quality Streaming:</strong> We've upgraded our servers to provide you with crystal-clear, uninterrupted audio.</li><li><strong>Song Requests:</strong> A dedicated page for you to request your favorite tracks.</li><li><strong>Blog:</strong> Stay updated with the latest news, interviews, and behind-the-scenes stories from the world of music and Radio Bushra.</li></ul><p>We believe this new platform will bring us closer to you, our community. Thank you for your continuous support. Tune in and enjoy the new vibe!</p>",
+        "author": "Admin",
+        "date": "2024-05-20T10:00:00.000Z",
+        "tags": ["announcement", "website", "new features"]
+    },
+    {
+        "slug": "top-10-summer-hits",
+        "title": "Our Top 10 Summer Hits to Keep You Cool",
+        "image": "https://picsum.photos/seed/post2/800/400",
+        "imageHint": "beach party summer",
+        "excerpt": "The sun is out and so are the bangers! Here's our curated list of the top 10 summer anthems you need on your playlist.",
+        "content": "<p>Summer is synonymous with good vibes, road trips, and unforgettable music. We've compiled a list of the top 10 tracks that are defining this summer. Whether you're lounging by the pool or having a backyard barbecue, this playlist is guaranteed to be the perfect soundtrack.</p><ol><li>Artist A - Summer Jam</li><li>Artist B - Ocean Drive</li><li>Artist C - Sunshine</li><li>Artist D - Heatwave</li><li>Artist E - Good Times</li><li>Artist F - Island Life</li><li>Artist G - Feel the Vibe</li><li>Artist H - Chasing the Sun</li><li>Artist I - Golden Hour</li><li>Artist J - Weekend</li></ol><p>Tune into Radio Bushra to hear these tracks and more, all summer long!</p>",
+        "author": "DJ Alex",
+        "date": "2024-06-15T14:30:00.000Z",
+        "tags": ["music", "playlist", "summer", "top 10"]
+    },
+    {
+        "slug": "behind-the-mic-with-rj-sarah",
+        "title": "Behind the Mic: An Interview with RJ Sarah",
+        "image": "https://picsum.photos/seed/post3/800/400",
+        "imageHint": "woman smiling interview",
+        "excerpt": "We sat down with our lead RJ, Sarah, to talk about her journey in radio, her passion for music, and some of her most memorable moments on air.",
+        "content": "<h3>Q: What sparked your interest in becoming a radio jockey?</h3><p><strong>RJ Sarah:</strong> I've always been a storyteller. As a child, I'd create my own radio shows with a tape recorder. Music was my escape, and the radio was my constant companion. The thought of connecting with thousands of people through just my voice and a great playlist was magical. I knew this was what I wanted to do.</p><h3>Q: What's the most challenging part of your job?</h3><p><strong>RJ Sarah:</strong> Going live always has its pressures. You have to be spontaneous, energetic, and quick on your feet. But honestly, that's also the most exciting part. You never know what a show will bring—a funny caller, a technical glitch, or a moment of pure connection with a listener. It keeps you on your toes!</p><h3>Q: Any advice for aspiring RJs?</h3><p><strong>RJ Sarah:</strong> Be authentic. Your listeners will connect with the real you. And listen—listen to music, listen to other RJs, and most importantly, listen to your audience. They are the heart of the show.</p>",
+        "author": "Admin",
+        "date": "2024-07-02T11:00:00.000Z",
+        "tags": ["interview", "team", "behind the scenes"]
+    }
+]

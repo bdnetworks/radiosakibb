@@ -1,0 +1,6 @@
+{
+    "title": "Request a Song",
+    "description": "Have a track you're dying to hear? Let our RJs know and we'll try to play it for you.",
+    "buttonText": "Request Now",
+    "buttonHref": "/song-request"
+}

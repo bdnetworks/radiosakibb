@@ -1,0 +1,82 @@
+[
+    {
+        "day": "Saturday",
+        "time": "10:00 - 12:00",
+        "show": "Weekend Breakfast",
+        "hosts": ["RJ Sarah"],
+        "image": "https://picsum.photos/seed/saturday1/400/300",
+        "hint": "morning coffee sunrise",
+        "icon": "Coffee",
+        "avatars": ["https://i.pravatar.cc/150?img=1"]
+    },
+    {
+        "day": "Saturday",
+        "time": "14:00 - 16:00",
+        "show": "Global Chart Show",
+        "hosts": ["DJ Alex"],
+        "image": "https://picsum.photos/seed/saturday2/400/300",
+        "hint": "music equalizer wave",
+        "icon": "Music",
+        "avatars": ["https://i.pravatar.cc/150?img=2"]
+    },
+    {
+        "day": "Sunday",
+        "time": "18:00 - 20:00",
+        "show": "Sunday Soul",
+        "hosts": ["RJ Maria"],
+        "image": "https://picsum.photos/seed/sunday1/400/300",
+        "hint": "vinyl record player",
+        "icon": "Waves",
+        "avatars": ["https://i.pravatar.cc/150?img=3"]
+    },
+    {
+        "day": "Monday",
+        "time": "08:00 - 10:00",
+        "show": "Morning Drive",
+        "hosts": ["RJ John", "RJ Lisa"],
+        "image": "https://picsum.photos/seed/monday1/400/300",
+        "hint": "city traffic sunrise",
+        "icon": "Mic",
+        "avatars": ["https://i.pravatar.cc/150?img=4", "https://i.pravatar.cc/150?img=5"]
+    },
+    {
+        "day": "Tuesday",
+        "time": "20:00 - 22:00",
+        "show": "Rock Anthems",
+        "hosts": ["RJ Rocky"],
+        "image": "https://picsum.photos/seed/tuesday1/400/300",
+        "hint": "electric guitar stage",
+        "icon": "Music",
+        "avatars": ["https://i.pravatar.cc/150?img=6"]
+    },
+    {
+        "day": "Wednesday",
+        "time": "22:00 - 00:00",
+        "show": "Midnight Melodies",
+        "hosts": ["DJ Luna"],
+        "image": "https://picsum.photos/seed/wednesday1/400/300",
+        "hint": "moon stars night",
+        "icon": "Moon",
+        "avatars": ["https://i.pravatar.cc/150?img=7"]
+    },
+    {
+        "day": "Thursday",
+        "time": "16:00 - 18:00",
+        "show": "Throwback Thursday",
+        "hosts": ["RJ Oldskool"],
+        "image": "https://picsum.photos/seed/thursday1/400/300",
+        "hint": "cassette tape retro",
+        "icon": "Waves",
+        "avatars": ["https://i.pravatar.cc/150?img=8"]
+    },
+    {
+        "day": "Friday",
+        "time": "21:00 - 23:00",
+        "show": "Friday Night Mix",
+        "hosts": ["DJ Spark"],
+        "image": "https://picsum.photos/seed/friday1/400/300",
+        "hint": "disco ball party",
+        "icon": "Music",
+        "avatars": ["https://i.pravatar.cc/150?img=9"]
+    }
+]

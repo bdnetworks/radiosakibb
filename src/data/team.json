@@ -1,0 +1,38 @@
+[
+    {
+        "name": "RJ Sarah",
+        "role": "Lead RJ",
+        "image": "https://i.pravatar.cc/300?img=1",
+        "hint": "woman portrait smiling"
+    },
+    {
+        "name": "DJ Alex",
+        "role": "Music Director",
+        "image": "https://i.pravatar.cc/300?img=2",
+        "hint": "man portrait headphones"
+    },
+    {
+        "name": "RJ Maria",
+        "role": "Show Host",
+        "image": "https://i.pravatar.cc/300?img=3",
+        "hint": "woman portrait glasses"
+    },
+    {
+        "name": "RJ John",
+        "role": "Morning Show Host",
+        "image": "https://i.pravatar.cc/300?img=4",
+        "hint": "man portrait happy"
+    },
+    {
+        "name": "RJ Lisa",
+        "role": "Co-Host",
+        "image": "https://i.pravatar.cc/300?img=5",
+        "hint": "woman portrait professional"
+    },
+    {
+        "name": "RJ Rocky",
+        "role": "Rock Show Host",
+        "image": "https://i.pravatar.cc/300?img=6",
+        "hint": "man portrait serious"
+    }
+]

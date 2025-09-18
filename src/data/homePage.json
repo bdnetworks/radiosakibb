@@ -1,0 +1,15 @@
+{
+  "aboutSection": {
+    "title": "About Radio Bushra",
+    "description1": "We are a modern online radio station committed to bringing you the best music and entertainment. Our mission is to connect people through the power of sound, providing a platform for both listeners and artists.",
+    "image": {
+      "src": "https://picsum.photos/seed/4/600/800",
+      "alt": "Radio Bushra Studio",
+      "hint": "radio microphone studio"
+    },
+    "button": {
+      "text": "Learn More",
+      "href": "/about"
+    }
+  }
+}
